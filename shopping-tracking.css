@@ -1,0 +1,21 @@
+.shopping-tracking .tracking-stores {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px}
+.shopping-tracking .tracking-store {min-width:0;margin:0;padding:18px;border:1px solid var(--line)}
+.shopping-tracking .tracking-store legend {font-size:16px;font-weight:600;padding:0 8px;max-width:100%;overflow-wrap:anywhere}
+.shopping-tracking .tracking-item,.shopping-tracking .tracking-place {display:flex;align-items:flex-start;gap:12px;padding:12px 0;min-height:44px;cursor:pointer;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.shopping-tracking .tracking-line {padding:10px 0 18px;border-bottom:1px solid var(--line);min-width:0}
+.shopping-tracking .tracking-line:last-child {border-bottom:0}
+.shopping-tracking .tracking-line .tracking-item {border-bottom:0}
+.shopping-tracking .tracking-actual-fields {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px}
+.shopping-tracking .tracking-actual-fields .field {min-width:0;margin:0}
+.shopping-tracking .tracking-actual-fields input,.shopping-tracking .tracking-actual-fields select {width:100%;min-width:0;max-width:100%}
+.shopping-tracking .tracking-actual-fields :disabled {opacity:0.65;cursor:not-allowed}
+.shopping-tracking .tracking-line [aria-invalid="true"] {border-color:var(--red)}
+.shopping-tracking input[type="checkbox"],.shopping-tracking input[type="radio"] {width:22px;height:22px;flex:0 0 22px;margin:2px 0;accent-color:var(--green)}
+.shopping-tracking small {display:block;color:var(--muted);font-size:12px}
+.shopping-tracking .tracking-places {margin-top:12px;max-height:360px;overflow-y:auto}
+.shopping-tracking .tracking-receipt {padding:12px 0;border-bottom:1px solid var(--line)}
+.shopping-tracking .tracking-receipt summary {min-height:44px;cursor:pointer;padding:10px 0;overflow-wrap:anywhere}
+.shopping-tracking .field {max-width:640px;margin-bottom:16px}
+.shopping-tracking .actions {flex-wrap:wrap}
+.shopping-tracking input:focus-visible,.shopping-tracking select:focus-visible,.shopping-tracking summary:focus-visible {outline:2px solid var(--green);outline-offset:3px}
+@media(max-width:480px){.shopping-tracking .actions .btn,.shopping-tracking form>.panel>.btn {width:100%}}

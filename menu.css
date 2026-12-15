@@ -1,0 +1,631 @@
+/* Thiết lập kế hoạch & Thực đơn hôm nay theo mẫu chuẩn */
+
+/* Form thiết lập kế hoạch */
+.setup-plan-card {
+  padding: 24px;
+}
+.setup-plan-card .form-section {
+  margin-bottom: 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+.setup-plan-card .form-section:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+.form-hint {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+.two-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.two-cols .field {
+  margin: 0;
+}
+.two-cols .field input {
+  font-size: 16px;
+  padding: 10px 14px;
+  border-radius: 10px;
+}
+.pill-title {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+.pill-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.pill-group.wrap {
+  flex-wrap: wrap;
+}
+.pill-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+.pill-chip input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.pill-chip:hover {
+  border-color: var(--green);
+  background: var(--soft);
+}
+.pill-chip.active {
+  background: #1b6342 !important;
+  border-color: #1b6342 !important;
+  color: #ffffff !important;
+  font-weight: 600;
+  box-shadow: 0 2px 6px rgba(27, 99, 66, 0.25);
+}
+[data-theme=dark] .pill-chip {
+  background: var(--soft);
+  border-color: var(--line);
+  color: var(--text);
+}
+[data-theme=dark] .pill-chip:hover {
+  border-color: var(--green);
+  background: #2E3834;
+}
+[data-theme=dark] .pill-chip.active {
+  background: #224936 !important;
+  border-color: var(--green) !important;
+  color: var(--text) !important;
+  box-shadow: 0 2px 8px rgba(104, 197, 147, 0.18);
+}
+.btn-start-plan {
+  padding: 12px 26px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.plan-quickview-card {
+  padding: 24px;
+}
+.plan-quickview-card h2 {
+  font-size: 18px;
+  margin-bottom: 16px;
+}
+
+/* Giữ quy tắc form đang dùng bởi Setup. */
+@media(max-width:768px){ .two-cols { grid-template-columns:1fr; } }
+
+/* Thực đơn đã lưu và chi tiết cách nấu: phạm vi riêng, dùng token chung. */
+.menu-readonly { display:grid; grid-template-columns:minmax(0,1fr); gap:20px; min-width:0; }
+.menu-readonly .menu-view-heading { display:flex; justify-content:space-between; align-items:flex-start; gap:20px; }
+.menu-readonly .menu-eyebrow { color:var(--green); font-size:12px; font-weight:600; margin:0 0 4px; }
+.menu-readonly .menu-view-heading h1 { margin-bottom:8px; }
+.menu-readonly .menu-view-heading p { color:var(--muted); }
+.menu-readonly .menu-badges { display:flex; flex-wrap:wrap; gap:8px; max-width:45%; }
+.menu-readonly .menu-nav-bar { min-width:0; }
+.menu-readonly .menu-day-picker { display:flex; flex:1 1 100%; min-width:0; max-width:100%; overflow-x:auto; gap:8px; padding:3px; }
+.menu-readonly .menu-day-picker .btn { flex:0 0 auto; }
+.menu-readonly .menu-day-picker [aria-pressed="true"] { background:var(--green); color:var(--surface); border-color:var(--green); }
+.menu-readonly .menu-metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+.menu-readonly .menu-metrics .panel { display:grid; gap:8px; padding:18px; min-width:0; }
+.menu-readonly .menu-metrics span { color:var(--muted); font-size:12px; }
+.menu-readonly .menu-metrics strong { font-size:20px; overflow-wrap:anywhere; }
+.menu-readonly .menu-day-content { display:grid; gap:20px; min-width:0; }
+.menu-readonly .menu-meal-heading { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:16px; }
+.menu-readonly .menu-meal-heading span { color:var(--muted); font-size:12px; }
+.menu-readonly .menu-dishes { display:grid; gap:16px; }
+.menu-readonly .menu-dish { display:grid; grid-template-columns:180px minmax(0,1fr); gap:20px; padding-top:16px; border-top:1px solid var(--line); align-items:start; }
+.menu-readonly .menu-dish:first-child { padding-top:0; border-top:0; }
+.menu-readonly .menu-dish-body { min-width:0; }
+.menu-readonly .menu-dish h3 { margin:0 0 8px; overflow-wrap:anywhere; }
+.menu-readonly .menu-reference-cost { color:var(--muted); font-size:12px; margin-bottom:12px; }
+.menu-readonly .menu-links { display:flex; gap:12px; flex-wrap:wrap; }
+.menu-readonly .menu-links .caption { flex-basis:100%; }
+.menu-readonly .menu-notice h2 { margin-bottom:8px; }
+.menu-readonly .menu-notice .btn { margin-top:12px; }
+.menu-readonly .btn, .sx-save-result .btn { min-height:44px; white-space:normal; }
+.menu-readonly .btn:focus-visible, .sx-save-result .btn:focus-visible { outline:3px solid var(--green); outline-offset:3px; }
+.menu-readonly .menu-dish-media, .menu-recipe .menu-dish-media { margin:0; overflow:hidden; border-radius:var(--radius); background:var(--soft); }
+.menu-readonly .menu-dish-media img, .menu-recipe .menu-dish-media img { display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; }
+.menu-readonly .menu-dish-media figcaption, .menu-recipe .menu-dish-media figcaption { color:var(--muted); text-align:center; font-size:12px; padding:4px 8px; }
+.menu-readonly .menu-photo-empty, .menu-recipe .menu-photo-empty { display:grid; place-items:center; min-height:130px; aspect-ratio:4/3; padding:16px; color:var(--muted); font-size:12px; text-align:center; }
+.menu-recipe { display:grid; gap:16px; min-width:0; }
+.menu-recipe .menu-dish-media { max-width:420px; width:100%; }
+.menu-recipe .menu-recipe-steps { white-space:pre-wrap; overflow-wrap:anywhere; }
+.menu-recipe .table-wrap { overflow-x:auto; max-width:100%; }
+@media(max-width:767px){
+  .menu-readonly .menu-view-heading { flex-direction:column; gap:12px; }
+  .menu-readonly .menu-badges { max-width:100%; }
+  .menu-readonly .menu-metrics { grid-template-columns:1fr; }
+  .menu-readonly .menu-metrics .panel { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+  .menu-readonly .menu-metrics strong { font-size:16px; text-align:right; }
+  .menu-readonly .menu-dish { grid-template-columns:120px minmax(0,1fr); gap:14px; }
+}
+@media(max-width:420px){
+  .menu-readonly .menu-meal { padding:16px; }
+  .menu-readonly .menu-dish { grid-template-columns:1fr; }
+  .menu-readonly .menu-dish-media { max-width:100%; }
+  .menu-readonly .menu-links .btn { flex:1 1 100%; }
+}
+@media(prefers-reduced-motion:reduce){
+  .menu-readonly *, .menu-recipe * { animation:none!important; transition:none!important; scroll-behavior:auto!important; }
+}
+
+/* Tính năng Đánh dấu đã nấu, Nhận xét món ăn & Lịch sử món */
+.menu-nav-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.menu-batch-btn {
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.dish-cooked-badge {
+  background: #e6f4ea;
+  color: #137333;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+[data-theme=dark] .dish-cooked-badge {
+  background: #224936;
+  color: var(--green);
+}
+.menu-dish.is-cooked {
+  background: rgba(27, 99, 66, 0.03);
+  border-left: 3px solid var(--green);
+  padding-left: 12px;
+  border-radius: var(--radius);
+}
+[data-theme=dark] .menu-dish.is-cooked {
+  background: rgba(104, 197, 147, 0.06);
+}
+.menu-dish-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.is-cooked-btn {
+  color: #137333;
+  border-color: #137333;
+}
+[data-theme=dark] .is-cooked-btn {
+  color: var(--green);
+  border-color: var(--green);
+}
+.menu-dish-review-snippet {
+  margin: 6px 0 10px;
+  padding: 6px 10px;
+  background: var(--soft);
+  border-radius: 6px;
+  font-size: 12px;
+}
+.dish-stars {
+  color: #f59e0b;
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+.dish-comment-text {
+  margin: 4px 0 0;
+  color: var(--text);
+  font-style: italic;
+  font-size: 12px;
+}
+
+/* Modal đánh giá món ăn */
+.dish-review-dialog {
+  max-width: 540px;
+  width: 94%;
+  padding: 0;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+  overflow: hidden;
+}
+.dish-review-dialog .protein-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+.dish-review-dialog .protein-modal-header h2 {
+  margin: 0 0 2px;
+  font-size: 17px;
+}
+.dish-review-content {
+  padding: 20px 24px 24px;
+  display: grid;
+  gap: 0;
+  overflow-y: auto;
+  max-height: 80vh;
+}
+/* Card thông tin món ăn trên đầu modal */
+.dish-review-header-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--soft);
+  border: none;
+}
+.review-dish-thumb {
+  width: 64px;
+  height: 64px;
+  border-radius: 10px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: #e2e8f0;
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+}
+.review-dish-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.review-dish-details {
+  flex: 1;
+  min-width: 0;
+}
+.review-dish-details h3 {
+  margin: 0 0 4px;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.review-dish-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+/* Thanh chọn sao */
+.star-picker-container {
+  margin-top: 8px;
+}
+.star-picker-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.star-btn {
+  background: none;
+  border: none;
+  font-size: 36px;
+  color: #cbd5e1;
+  cursor: pointer;
+  padding: 2px 4px;
+  transition: transform 0.15s, color 0.15s;
+  line-height: 1;
+}
+.star-btn.active {
+  color: #f59e0b;
+}
+.star-btn:hover {
+  transform: scale(1.25);
+  color: #f59e0b;
+}
+.rating-text-hint {
+  font-size: 14px;
+  font-weight: 500;
+  margin-top: 8px;
+  min-height: 22px;
+  color: var(--foreground);
+}
+/* Textarea nhận xét */
+.dish-review-textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 14px;
+  resize: vertical;
+  background: var(--surface);
+  color: var(--foreground);
+  transition: border-color 0.15s;
+  box-sizing: border-box;
+}
+.dish-review-textarea:focus {
+  outline: none;
+  border-color: var(--green);
+}
+/* Tag gợi ý nhanh */
+.quick-review-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+.quick-tag-btn {
+  font-size: 12px !important;
+  padding: 4px 10px !important;
+  min-height: auto !important;
+  border-radius: 999px !important;
+  color: var(--muted) !important;
+  border-color: var(--line) !important;
+}
+.quick-tag-btn:hover {
+  color: var(--green) !important;
+  border-color: var(--green) !important;
+  background: var(--soft) !important;
+}
+/* Box gợi ý thêm món yêu thích (5 sao) */
+.fav-suggest-box {
+  background: linear-gradient(135deg, #fff1f2 0%, #fdf2f8 100%);
+  border: 1.5px solid #fbcfe8;
+  padding: 14px 16px;
+  border-radius: 12px;
+  font-size: 13px;
+}
+[data-theme=dark] .fav-suggest-box {
+  background: var(--red-bg);
+  border-color: rgba(244, 162, 158, 0.35);
+  color: var(--text);
+}
+/* Badge ngày tương lai */
+.menu-dish.is-future-dish {
+  opacity: 0.75;
+}
+.menu-dish.is-future-dish .menu-dish-media img {
+  filter: grayscale(0.3);
+}
+
+/* ============================================================
+   Modal đánh dấu nhiều món — Batch Cooked
+   ============================================================ */
+.batch-cooked-dialog {
+  max-width: 620px;
+  width: 94%;
+  padding: 0;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+  overflow: hidden;
+}
+.batch-cooked-dialog .protein-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+.batch-cooked-dialog .protein-modal-header h2 {
+  margin: 0 0 2px;
+  font-size: 17px;
+}
+.batch-cooked-content {
+  padding: 16px 20px 20px;
+  overflow-y: auto;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+/* Thanh toolbar: đếm đã chọn + nút chọn tất cả */
+.batch-toolbar {
+  gap: 10px;
+}
+.batch-quick-btns {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.batch-selection-badge {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  padding: 6px 14px;
+  background: var(--soft);
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  white-space: nowrap;
+}
+.batch-selection-badge strong {
+  color: var(--green);
+  font-size: 15px;
+}
+/* Vùng cuộn các ngày */
+.batch-days-scroll {
+  flex: 1;
+}
+.batch-day-group {
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.batch-day-header {
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.batch-items-grid {
+  display: grid;
+  gap: 6px;
+}
+/* Item món ăn dạng hàng nằm ngang: checkbox căn ngang cùng dòng với tên món */
+.batch-item-row,
+.batch-item-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-block-size: 44px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+  border: 1.5px solid transparent;
+  user-select: none;
+}
+.batch-item-row:hover:not(.already-cooked),
+.batch-item-card:hover:not(.is-already-cooked) {
+  background: var(--soft);
+  border-color: var(--line);
+}
+.batch-item-row.already-cooked,
+.batch-item-card.is-already-cooked {
+  opacity: 0.65;
+  cursor: default;
+}
+/* Thumbnail nhỏ trong batch modal */
+.batch-item-thumb {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: #e2e8f0;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+}
+.batch-item-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.batch-item-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 6px;
+}
+.batch-dish-name {
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.batch-dish-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin-top: 2px;
+}
+/* Checkbox căn ngang với tên món */
+.batch-item-row input[type="checkbox"],
+.batch-item-card input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  flex-shrink: 0;
+  accent-color: var(--green);
+  cursor: pointer;
+}
+.batch-item-row input[type="checkbox"]:disabled,
+.batch-item-card input[type="checkbox"]:disabled {
+  cursor: not-allowed;
+}
+/* Footer cố định */
+.batch-modal-footer {
+  position: sticky;
+  bottom: 0;
+  background: var(--surface);
+  padding-top: 14px;
+  margin-top: 4px;
+  border-top: 1px solid var(--line);
+}
+
+/* Lịch sử món đã nấu tại tab History */
+.cooked-history-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 14px;
+}
+.cooked-history-card {
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-left: 3px solid #f59e0b;
+}
+.cooked-dish-title {
+  font-size: 14px;
+  color: var(--foreground);
+}
+.cooked-comment-box {
+  background: var(--soft);
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+.cooked-comment-text {
+  font-size: 12px;
+  font-style: italic;
+  margin: 0;
+  color: var(--foreground);
+}
+.meal-replacement {
+  width:min(920px,calc(100vw - 24px)); max-height:calc(100dvh - 24px);
+  box-sizing:border-box; padding:24px; border:1px solid var(--line); border-radius:var(--radius);
+  background:var(--surface); color:var(--text); box-shadow:var(--shadow); overflow:auto;
+}
+.meal-replacement::backdrop { background:#10271dcc; }
+.meal-replacement > header { position:sticky; top:-24px; z-index:2; background:var(--surface); padding:12px 0; border-bottom:1px solid var(--line); }
+.meal-replacement .replacement-heading { display:flex; justify-content:space-between; align-items:center; gap:16px; }
+.meal-replacement [data-replacement-days] { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+.meal-replacement [data-replacement-day][aria-pressed="true"] { background:var(--soft); border-color:var(--green); color:var(--green); }
+.meal-replacement fieldset { min-width:0; margin:20px 0; padding:14px; border:1px solid var(--line); border-radius:var(--radius); }
+.meal-replacement legend { font-weight:600; padding:0 8px; }
+.meal-replacement .replacement-picker { margin:20px 0; }
+.meal-replacement .replacement-picker h3 { margin:0 0 6px; }
+.meal-replacement .replacement-ingredient-picker { padding:14px; border:1px solid var(--line); border-radius:var(--radius); }
+.meal-replacement .replacement-groups,.meal-replacement .replacement-ingredients { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 0; }
+.meal-replacement .replacement-groups .btn,.meal-replacement .replacement-ingredients .btn { white-space:normal; overflow-wrap:anywhere; text-align:left; }
+.meal-replacement .replacement-groups [aria-pressed="true"],.meal-replacement .replacement-ingredients [aria-pressed="true"] { background:var(--soft); border-color:var(--green); color:var(--green); }
+.replacement-dishes { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+.replacement-dish { display:flex; position:relative; flex-direction:column; gap:8px; padding:12px; border:1px solid var(--line); border-radius:var(--radius); cursor:pointer; overflow-wrap:anywhere; }
+.replacement-dish img { display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; border-radius:8px; background:var(--soft); }
+.replacement-dish input { align-self:flex-start; accent-color:var(--green); }
+.replacement-dish.is-selected { border-color:var(--green); background:var(--soft); }
+.replacement-dish:focus-within { outline:2px solid var(--green); outline-offset:2px; }
+.replacement-budget { margin:16px 0; padding:16px; background:var(--soft); border-radius:var(--radius); }
+.replacement-budget strong { color:var(--green); font-size:20px; }
+.replacement-budget.is-over { background:var(--red-bg); }
+.replacement-budget.is-over strong { color:var(--red); }
+.meal-replacement .actions { display:flex; flex-wrap:wrap; gap:10px; }
+.meal-replacement details { margin-top:20px; }
+@media(max-width:768px) { .replacement-dishes { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:420px) {
+  .meal-replacement { padding:14px; }
+  .meal-replacement > header { top:-14px; }
+  .replacement-dishes { grid-template-columns:minmax(0,1fr); }
+  .meal-replacement .actions .btn { width:100%; }
+}
