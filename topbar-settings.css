@@ -1,0 +1,381 @@
+/* ==========================================================================
+   Topbar Settings Button & Settings Drawer (Scoped Styles)
+   Uses Light & Dark Mode tokens from css/style.css
+   ========================================================================== */
+
+/* Topbar gear button: synced 40x40 geometry with notification button */
+.topbar [data-drawer="settings"] {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--text);
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.topbar [data-drawer="settings"] .icon {
+  width: 19px;
+  height: 19px;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), color 0.18s ease;
+}
+
+.topbar [data-drawer="settings"]:hover {
+  background: var(--soft);
+  border-color: color-mix(in srgb, var(--green) 42%, var(--line));
+  color: var(--green);
+}
+
+.topbar [data-drawer="settings"]:hover .icon {
+  transform: rotate(30deg);
+}
+
+.topbar [data-drawer="settings"]:active {
+  background: color-mix(in srgb, var(--soft) 80%, var(--line));
+}
+
+.topbar [data-drawer="settings"]:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+/* Settings drawer form layout */
+.settings-drawer-form {
+  display: grid;
+  gap: 20px;
+}
+
+.settings-group {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.settings-group legend {
+  padding: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+
+.settings-choice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+/* Radio choice cards (Theme & Weight Unit) */
+.settings-choice-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--text);
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.settings-choice-card:hover {
+  border-color: color-mix(in srgb, var(--green) 45%, var(--line));
+  background: color-mix(in srgb, var(--soft) 55%, var(--surface));
+}
+
+.settings-choice-card:has(input:checked) {
+  border-color: var(--green);
+  background: var(--soft);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--green) 22%, transparent);
+}
+
+.settings-choice-card:has(input:focus-visible) {
+  outline: 3px solid var(--green);
+  outline-offset: 2px;
+}
+
+.settings-choice-card.is-compact {
+  padding: 12px 14px;
+  gap: 3px;
+}
+
+.settings-choice-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.settings-choice-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.settings-choice-icon .icon {
+  width: 18px;
+  height: 18px;
+}
+
+.settings-choice-card:has(input:checked) .settings-choice-icon {
+  color: var(--green);
+  border-color: color-mix(in srgb, var(--green) 40%, var(--line));
+}
+
+.settings-choice-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  position: relative;
+  flex-shrink: 0;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.settings-choice-card:has(input:checked) .settings-choice-dot {
+  border-color: var(--green);
+  background: var(--green);
+}
+
+.settings-choice-card:has(input:checked) .settings-choice-dot::after {
+  content: '';
+  position: absolute;
+  inset: 3.5px;
+  border-radius: 50%;
+  background: var(--surface);
+}
+
+[data-theme=dark] .settings-choice-card:has(input:checked) .settings-choice-dot::after {
+  background: #0E1A14;
+}
+
+.settings-choice-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.35;
+}
+
+.settings-choice-card:has(input:checked) .settings-choice-title {
+  color: var(--green);
+}
+
+.settings-choice-desc {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+/* Reminders switch row */
+.settings-switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+  cursor: pointer;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.settings-switch-row:hover {
+  border-color: color-mix(in srgb, var(--green) 42%, var(--line));
+}
+
+.settings-switch-copy {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.settings-switch-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.35;
+}
+
+.settings-switch-desc {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.settings-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 44px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.settings-switch input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+}
+
+.settings-switch-track {
+  position: relative;
+  display: block;
+  width: 44px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--line);
+  transition: background-color 0.2s ease;
+}
+
+.settings-switch-track::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.settings-switch input:checked + .settings-switch-track {
+  background: var(--green);
+}
+
+.settings-switch input:checked + .settings-switch-track::after {
+  transform: translateX(20px);
+}
+
+.settings-switch input:focus-visible + .settings-switch-track {
+  outline: 3px solid var(--green);
+  outline-offset: 3px;
+}
+
+[data-theme=dark] .settings-switch-track::after {
+  background: var(--text);
+}
+
+[data-theme=dark] .settings-switch input:checked + .settings-switch-track::after {
+  background: #0E1A14;
+}
+
+/* Auto-save status feedback */
+.settings-error {
+  margin: -6px 0 0;
+  font-size: 12.5px;
+  color: var(--red);
+  line-height: 1.5;
+}
+
+.settings-error.is-ok {
+  color: var(--green);
+}
+
+.settings-error.is-saving {
+  color: var(--muted);
+}
+
+.settings-error:empty {
+  display: none;
+}
+
+/* Plan archive danger zone (full hairline border, no border-left stripe, no nested card) */
+.settings-danger-card {
+  display: grid;
+  gap: 12px;
+  margin-top: 20px;
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--red) 28%, var(--line));
+  background: var(--red-bg);
+}
+
+.settings-danger-text {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--text);
+}
+
+.settings-archive-btn {
+  width: 100%;
+  border-color: color-mix(in srgb, var(--red) 35%, var(--line));
+  background: var(--surface);
+  color: var(--red);
+}
+
+.settings-archive-btn:hover {
+  background: color-mix(in srgb, var(--red) 12%, var(--surface));
+  border-color: var(--red);
+}
+
+/* Responsive adjustments for mobile */
+@media (max-width: 650px) {
+  .settings-drawer-form {
+    gap: 16px;
+  }
+
+  .settings-choice-grid {
+    gap: 8px;
+  }
+
+  .settings-choice-card {
+    padding: 12px;
+  }
+
+  .settings-choice-card.is-compact {
+    padding: 11px 12px;
+  }
+
+  .settings-switch-row {
+    padding: 12px 14px;
+    gap: 12px;
+  }
+
+  .settings-danger-card {
+    padding: 14px;
+  }
+}
+
+@media (max-width: 340px) {
+  .settings-choice-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .topbar [data-drawer="settings"],
+  .topbar [data-drawer="settings"] .icon,
+  .settings-choice-card,
+  .settings-choice-icon,
+  .settings-choice-dot,
+  .settings-switch-row,
+  .settings-switch-track,
+  .settings-switch-track::after {
+    transition: none;
+  }
+
+  .topbar [data-drawer="settings"]:hover .icon {
+    transform: none;
+  }
+}
