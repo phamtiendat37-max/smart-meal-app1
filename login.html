@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Đăng nhập & Đăng ký · Bếp Sinh Viên</title>
+<link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/home.css">
+<script defer src="js/public-nav.js"></script>
+<script defer src="js/account.js"></script>
+<script defer src="js/login.js"></script>
+</head>
+<body>
+<header class="home-header">
+    <div class="home-container home-header-inner">
+      <a class="brand" href="index.html"><img src="assets/favicon.svg?v=2" width="40" height="40" alt="">Bếp Sinh Viên</a>
+      <button class="icon-btn home-menu-toggle" id="home-menu-toggle" type="button" aria-label="Mở menu"
+        aria-expanded="false" aria-controls="home-nav" hidden>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+      <nav id="home-nav" class="home-nav" aria-label="Điều hướng chính">
+        <a href="index.html">Trang chủ</a>
+        <a href="kham-pha-mon-an.html">Khám phá món ăn</a>
+        <a href="login.html#register" data-auth-mode="register">Đăng ký</a>
+        <a href="login.html" data-auth-mode="login" aria-current="page">Đăng nhập</a>
+      </nav>
+    </div>
+</header>
+<div class="page-shell">
+<main class="login-layout">
+<section class="login-story">
+<h1>Bữa cơm nhỏ.<br>Kế hoạch vừa vặn.</h1>
+<p>Chủ động ngân sách, bớt lãng phí và dành thời gian cho những điều bạn thích.</p>
+<img src="assets/images/hero.jpg" alt="Bữa ăn nhiều rau củ, hình ảnh minh họa">
+<p class="mt">
+<strong class="green">Một nơi cho cả kế hoạch ăn uống.</strong>
+<br>Từ thực đơn hôm nay đến những gì còn trong tủ lạnh.</p>
+</section>
+<section class="login-form">
+<div class="auth-tabs" role="tablist">
+  <button type="button" class="auth-tab-btn active" id="tab-login" role="tab" aria-selected="true">Đăng nhập</button>
+  <button type="button" class="auth-tab-btn" id="tab-register" role="tab" aria-selected="false">Đăng ký</button>
+</div>
+<h1 id="auth-title">Chào mừng về Bếp.</h1>
+<p id="auth-description">Đăng nhập để tiếp tục kế hoạch ăn uống của bạn.</p>
+<form id="auth-form" novalidate>
+<div id="field-name-container" style="display: none;">
+  <label class="field" for="auth-name">Họ và tên
+    <input type="text" id="auth-name" placeholder="Nguyễn Văn A" maxlength="60">
+  </label>
+</div>
+<label class="field" for="auth-email">Email
+  <input type="email" id="auth-email" autocomplete="username" placeholder="Email của bạn" required maxlength="254">
+</label>
+<label class="field" for="auth-password">Mật khẩu
+  <div class="password-field-wrapper">
+    <input type="password" id="auth-password" autocomplete="current-password" placeholder="Nhập mật khẩu" required maxlength="128">
+    <button type="button" class="toggle-pwd-btn" data-target="auth-password" aria-label="Hiện mật khẩu">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+    </button>
+  </div>
+</label>
+<div id="forgot-password-row" class="forgot-pwd-row">
+  <button type="button" class="forgot-pwd-link" id="forgot-pwd-btn">Quên mật khẩu?</button>
+  <small id="guest-otp-lock-note" class="guest-lock-note" hidden>Đang ở chế độ khách · không dùng OTP</small>
+</div>
+<div id="field-confirm-container" style="display: none;">
+  <label class="field" for="auth-confirm-password">Xác nhận mật khẩu
+    <div class="password-field-wrapper">
+      <input type="password" id="auth-confirm-password" placeholder="Nhập lại mật khẩu" maxlength="128">
+      <button type="button" class="toggle-pwd-btn" data-target="auth-confirm-password" aria-label="Hiện mật khẩu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+      </button>
+    </div>
+  </label>
+</div>
+<button class="btn primary" id="auth-submit" type="submit">Đăng nhập</button>
+<p id="auth-status" class="muted" role="status"></p>
+<div id="guest-auth-section" class="guest-auth-section">
+  <div class="guest-auth-divider" aria-hidden="true"><span>hoặc</span></div>
+  <button class="btn guest-login-btn" id="guest-login-btn" type="button">Tiếp tục với tư cách khách</button>
+  <p id="guest-auth-status" class="guest-inline-error" role="status" aria-live="polite" hidden></p>
+</div>
+<p class="auth-switch-link" id="auth-switch-link">
+  Chưa có tài khoản? <a id="switch-to-register">Đăng ký ngay</a>
+</p>
+</form>
+</section>
+</main>
+</div>
+
+<!-- Modal Quên mật khẩu / Đặt lại mật khẩu OTP -->
+<div id="pwd-reset-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-reset-title" hidden>
+  <div class="modal-card">
+    <button type="button" class="modal-close-btn" id="modal-close-btn" aria-label="Đóng hộp thoại">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+
+    <!-- Bước 1: Yêu cầu mã xác nhận -->
+    <div id="modal-step-1" class="modal-step-view">
+      <h2 id="modal-reset-title" class="modal-title">Quên mật khẩu?</h2>
+      <p class="modal-desc">Nhập email đăng ký tài khoản Bếp Sinh Viên của bạn để nhận mã xác nhận (OTP) gồm 6 chữ số.</p>
+      <form id="form-reset-step1" novalidate>
+        <label class="field" for="reset-email">Email
+          <input type="email" id="reset-email" placeholder="Email của bạn" required maxlength="254" autocomplete="email">
+        </label>
+        <div id="reset-status-1" class="modal-status-msg" role="status" style="display:none;"></div>
+        <button type="submit" id="btn-submit-step1" class="btn primary full-width">Gửi mã xác nhận</button>
+        <button type="button" id="btn-cancel-step1" class="btn text-btn full-width mt-sm">Quay lại đăng nhập</button>
+      </form>
+    </div>
+
+    <!-- Bước 2: Xác minh mã OTP -->
+    <div id="modal-step-2" class="modal-step-view" style="display: none;">
+      <h2 class="modal-title">Nhập mã xác nhận</h2>
+      <p class="modal-desc">Mã xác thực gồm 6 chữ số đã được gửi tới email <strong id="reset-masked-email" class="highlight-text"></strong>. Mã có hiệu lực trong <span class="highlight-text">5 phút</span>.</p>
+      <form id="form-reset-step2" novalidate>
+        <label class="field" for="reset-otp">Mã xác nhận (6 chữ số)
+          <input type="text" id="reset-otp" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="000000" autocomplete="one-time-code" class="otp-input" required>
+        </label>
+        <div id="reset-status-2" class="modal-status-msg" role="status" style="display:none;"></div>
+        <button type="submit" id="btn-submit-step2" class="btn primary full-width">Xác nhận mã</button>
+        <div class="modal-actions-row">
+          <button type="button" id="btn-resend-otp" class="btn-link" disabled>Gửi lại mã (<span id="resend-countdown">60</span>s)</button>
+          <button type="button" id="btn-change-email" class="btn-link">Đổi email khác</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Bước 3: Đặt mật khẩu mới -->
+    <div id="modal-step-3" class="modal-step-view" style="display: none;">
+      <h2 class="modal-title">Đặt mật khẩu mới</h2>
+      <p class="modal-desc">Vui lòng thiết lập mật khẩu mới cho tài khoản của bạn.</p>
+      <form id="form-reset-step3" novalidate>
+        <label class="field" for="reset-new-password">Mật khẩu mới
+          <div class="password-field-wrapper">
+            <input type="password" id="reset-new-password" placeholder="Tối thiểu 6 ký tự" required maxlength="128" autocomplete="new-password">
+            <button type="button" class="toggle-pwd-btn" data-target="reset-new-password" aria-label="Hiện mật khẩu">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </label>
+        <label class="field" for="reset-confirm-password">Nhập lại mật khẩu mới
+          <div class="password-field-wrapper">
+            <input type="password" id="reset-confirm-password" placeholder="Nhập lại mật khẩu mới" required maxlength="128" autocomplete="new-password">
+            <button type="button" class="toggle-pwd-btn" data-target="reset-confirm-password" aria-label="Hiện mật khẩu">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </label>
+        <p class="field-hint">Quy tắc: Mật khẩu có độ dài từ 6 đến 128 ký tự.</p>
+        <div id="reset-status-3" class="modal-status-msg" role="status" style="display:none;"></div>
+        <button type="submit" id="btn-submit-step3" class="btn primary full-width">Đặt lại mật khẩu</button>
+      </form>
+    </div>
+
+    <!-- Bước 4: Hoàn tất -->
+    <div id="modal-step-4" class="modal-step-view" style="display: none; text-align: center;">
+      <div class="success-icon-wrapper">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#286342" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+          <polyline points="22 4 12 14.01 9 11.01"></polyline>
+        </svg>
+      </div>
+      <h2 class="modal-title">Đặt lại mật khẩu thành công!</h2>
+      <p class="modal-desc">Mật khẩu của bạn đã được cập nhật thành công. Hãy đăng nhập bằng mật khẩu mới để tiếp tục.</p>
+      <button type="button" id="btn-finish-reset" class="btn primary full-width mt-md">Quay lại đăng nhập</button>
+    </div>
+  </div>
+</div>
+</body>
+</html>

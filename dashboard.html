@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description"
+        content="Bản demo Bếp Sinh Viên — lập kế hoạch ăn uống, theo dõi ngân sách và tận dụng nguyên liệu.">
+    <title>Tổng quan · Bếp Sinh Viên</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/topbar-notifications.css">
+    <link rel="stylesheet" href="css/topbar-settings.css">
+    <link rel="stylesheet" href="css/topbar-account.css">
+    <link rel="stylesheet" href="css/finance.css">
+    <link rel="stylesheet" href="css/overview.css">
+    <link rel="stylesheet" href="css/explore-dishes.css">
+    <link rel="stylesheet" href="css/chatbot.css">
+    <link rel="stylesheet" href="css/menu.css">
+    <link rel="stylesheet" href="css/setup-extra.css">
+    <link rel="stylesheet" href="css/shopping-tracking.css">
+    <link rel="stylesheet" href="css/onboarding.css">
+    <script defer src="js/catalog.js"></script>
+    <script defer src="js/menu-planner.js"></script>
+    <script defer src="js/account.js"></script>
+    <script defer src="js/api.js"></script>
+    <script defer src="js/app.js"> </script>
+    <script defer src="js/sound-fx.js"></script>
+    <script defer src="js/topbar-notifications.js"></script>
+    <script defer src="js/topbar-settings.js"></script>
+    <script defer src="js/topbar-account.js"></script>
+
+    <script defer src="js/budget-history.js"></script>
+    <script defer src="js/finance-analytics.js"></script>
+    <script defer src="js/finance-charts.js"></script>
+    <script defer src="js/finance-ui.js"></script>
+    <script defer src="js/cycle-shopping.js"></script>
+    <script defer src="js/shopping-tracking.js"></script>
+    <script defer src="js/explore-dishes.js"></script>
+    <script defer src="js/overview-ui.js"></script>
+    <script defer src="js/planner-ui.js"> </script>
+    <script defer src="js/menu-ui.js"></script>
+    <script defer src="js/chat.js"></script>
+    <script defer src="js/setup-service.js"></script>
+    <script defer src="js/location-form.js"></script>
+    <script defer src="js/suggestion-service.js"></script>
+    <script defer src="js/suggestion-ui.js"></script>
+    <script defer src="js/dish-replacement.js"></script>
+    <script defer src="js/setup-extra.js"></script>
+    <script defer src="js/onboarding.js"></script>
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Bỏ qua menu, tới nội dung</a>
+    <div class="sidebar-overlay" id="sidebar-overlay" hidden> </div>
+    <aside class="sidebar" id="sidebar" aria-label="Điều hướng chính">
+        <a class="brand" href="index.html">
+            <img src="assets/favicon.svg" alt="">Bếp Sinh Viên</a>
+        <p class="sidebar-caption">Ăn ngon. Chi tiêu vừa đủ.</p>
+        <nav id="main-nav"> </nav>
+        <div class="sidebar-bottom">
+            <a class="sidebar-home" href="index.html">
+                <span data-icon="external">
+                </span> Giới thiệu dự án</a>
+        </div>
+    </aside>
+    <div class="app-shell">
+        <header class="topbar">
+            <div class="row">
+                <button class="icon-btn mobile-menu" id="menu-toggle" aria-label="Mở menu" aria-controls="sidebar"
+                    aria-expanded="false">
+                    <span data-icon="menu">
+                    </span>
+                </button>
+                <span class="breadcrumb">Không gian của bạn <span>/</span>
+                    <strong id="breadcrumb-current">Tổng quan</strong>
+                </span>
+            </div>
+            <div class="header-actions">
+
+                <button class="icon-btn notification-button" id="notifications-btn" aria-label="Thông báo"
+                    aria-expanded="false" aria-controls="notifications" title="Thông báo">
+                    <span data-icon="bell">
+                    </span>
+                    <i id="notification-dot" hidden> </i>
+                    <span class="notif-badge" id="notification-count" hidden></span>
+                </button>
+                <button class="icon-btn" data-drawer="settings" aria-label="Cài đặt" aria-expanded="false"
+                    aria-controls="drawer" title="Cài đặt">
+                    <span data-icon="settings">
+                    </span>
+                </button>
+                <span class="header-divider"> </span>
+                <button class="account-button" data-drawer="profile" aria-label="Tài khoản cá nhân"
+                    aria-expanded="false" aria-controls="drawer">
+                    <span class="avatar" id="header-avatar">…</span>
+                    <span class="account-label">
+                        <strong id="header-name">Đang tải tài khoản</strong>
+                        <small>Tài khoản của bạn</small>
+                    </span>
+                    <span data-icon="chevron">
+                    </span>
+                </button>
+            </div>
+            <section class="notification-popover" id="notifications" aria-label="Thông báo" hidden> </section>
+        </header>
+        <main id="main" class="main-content" tabindex="-1">
+            <div id="view">
+            </div>
+            <footer class="app-footer">
+                <span>Bếp Sinh Viên <span class="footer-dot">·</span> Dự án Tư duy tính toán</span>
+            </footer>
+        </main>
+    </div>
+    <div class="floating-tools">
+        <button class="support-button" id="support-btn" aria-label="Hỗ trợ Zalo">Zalo</button>
+        <button class="assistant-button" id="chat-toggle" aria-expanded="false" aria-controls="chat-panel">
+            <span class="chat-logo-mini" aria-hidden="true">
+                <svg class="chat-logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+                    <rect class="logo-bg" width="64" height="64" rx="16" />
+                    <path class="logo-bubble" d="M18.3 40.3L15.5 49L25.4 46.3A18 18 0 1 0 18.3 40.3Z" />
+                    <path class="logo-hat" d="M27.5 35V33.2C24.5 33.2 22.5 31.2 22.5 28.5C22.5 26 24.3 24.1 26.8 23.9C27.6 21.1 30.1 19.2 33 19.2C35.9 19.2 38.4 21.1 39.2 23.9C41.7 24.1 43.5 26 43.5 28.5C43.5 31.2 41.5 33.2 38.5 33.2V35H27.5Z" />
+                    <rect class="logo-hat" x="27.5" y="37.2" width="11" height="2.8" rx="1.4" />
+                </svg>
+            </span>
+            <span>Hỏi Bếp một chút</span>
+        </button>
+    </div>
+    <section class="chat-panel" id="chat-panel" hidden aria-label="Trợ lý Bếp Sinh Viên">
+        <header>
+            <div class="chat-brand">
+                <span class="chat-avatar-badge" aria-hidden="true">
+                    <svg class="chat-logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+                        <rect class="logo-bg" width="64" height="64" rx="16" />
+                        <path class="logo-bubble" d="M18.3 40.3L15.5 49L25.4 46.3A18 18 0 1 0 18.3 40.3Z" />
+                        <path class="logo-hat" d="M27.5 35V33.2C24.5 33.2 22.5 31.2 22.5 28.5C22.5 26 24.3 24.1 26.8 23.9C27.6 21.1 30.1 19.2 33 19.2C35.9 19.2 38.4 21.1 39.2 23.9C41.7 24.1 43.5 26 43.5 28.5C43.5 31.2 41.5 33.2 38.5 33.2V35H27.5Z" />
+                        <rect class="logo-hat" x="27.5" y="37.2" width="11" height="2.8" rx="1.4" />
+                    </svg>
+                </span>
+                <div class="chat-title-wrap">
+                    <strong>Bếp ở đây!</strong>
+                    <span class="chat-subtitle">Hỏi thực đơn, tủ lạnh hoặc nhờ thao tác nhanh</span>
+                </div>
+            </div>
+            <div class="chat-header-actions">
+                <button type="button" class="chat-icon-btn" id="chat-expand" aria-label="Mở rộng khung chat" aria-pressed="false" title="Mở rộng / Thu gọn">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+                    </svg>
+                </button>
+                <button type="button" class="chat-icon-btn" id="chat-close" aria-label="Đóng trợ lý" title="Đóng">
+                    <span data-icon="close">
+                    </span>
+                </button>
+            </div>
+        </header>
+        <div class="chat-body">
+            <div class="chat-messages" id="chat-messages" role="log" aria-live="polite"></div>
+            <button type="button" class="chat-scroll-bottom" id="chat-scroll-bottom" aria-label="Xuống tin nhắn mới nhất" hidden>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 5v14m-6-6 6 6 6-6" />
+                </svg>
+                <span>Mới nhất</span>
+            </button>
+        </div>
+        <div class="chat-footer">
+            <div class="chat-suggestions" id="chat-suggestions">
+                <button type="button" data-chat="Tủ lạnh còn gì nấu nhanh?">Tủ lạnh còn gì nấu nhanh?</button>
+                <button type="button" data-chat="Thay thịt gà bằng gì?">Thay thịt gà bằng gì?</button>
+                <button type="button" data-chat="Hôm nay tôi chi 48.000đ">Nhập nhanh chi tiêu</button>
+            </div>
+            <form id="chat-form">
+                <label class="sr-only" for="chat-input">Tin nhắn</label>
+                <div class="chat-composer">
+                    <textarea id="chat-input" rows="1" maxlength="500" placeholder="Hỏi Bếp hoặc nhờ làm hộ…" autocomplete="off"></textarea>
+                    <button type="submit" class="chat-send-btn is-idle" id="chat-send-btn" aria-label="Gửi tin nhắn">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="m5 12 7-7 7 7M12 19V5" />
+                        </svg>
+                    </button>
+                </div>
+                <div class="chat-composer-meta">
+                    <span class="chat-shortcut-hint">Enter để gửi · Shift + Enter xuống dòng</span>
+                    <span class="chat-char-count number" id="chat-char-count" hidden>0/500</span>
+                </div>
+            </form>
+        </div>
+    </section>
+    <dialog id="drawer" class="drawer" aria-labelledby="drawer-title">
+        <header>
+            <h2 id="drawer-title">
+            </h2>
+            <button class="icon-btn" id="drawer-close" aria-label="Đóng bảng">
+                <span data-icon="close">
+                </span>
+            </button>
+        </header>
+        <div id="drawer-content">
+        </div>
+    </dialog>
+    <dialog id="protein-modal" class="protein-modal" aria-labelledby="protein-modal-title">
+        <header class="protein-modal-header">
+            <h2 id="protein-modal-title"></h2>
+            <button class="icon-btn" id="protein-modal-close" aria-label="Đóng hộp chọn">
+                <span data-icon="close">
+                </span>
+            </button>
+        </header>
+        <div id="protein-modal-content">
+        </div>
+    </dialog>
+    <dialog id="confirm-dialog" class="confirm-dialog">
+        <h2 id="confirm-title">Xác nhận thao tác</h2>
+        <p id="confirm-message">
+        </p>
+        <div class="actions">
+            <button class="btn" id="confirm-cancel">Hủy</button>
+            <button class="btn primary" id="confirm-ok">Xác nhận</button>
+        </div>
+    </dialog>
+    <div id="toast" class="toast" role="status" hidden>
+    </div>
+    <noscript>
+        <p class="hint">Bật JavaScript để chuyển mục và thử các tương tác demo.</p>
+    </noscript>
+</body>
+
+</html>

@@ -1,0 +1,63 @@
+# Cấu hình riêng và thông tin bí mật
+.env
+
+# Hồ sơ vị trí riêng và file phụ: không chia sẻ qua Git
+/var/private/
+
+# Chia sẻ database SQLite của nhóm; bỏ qua file nhật ký và bộ nhớ đệm
+*.sqlite3
+!/backend/data/catalog.sqlite3
+!/var/*.sqlite3
+*.sqlite3-*
+*.sqlite
+*.sqlite-*
+*.db-wal
+*.db-shm
+
+# Bộ nhớ đệm Python (không phải các file code .py)
+__pycache__/
+.venv/
+venv/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Các bài kiểm tra cá nhân: vẫn giữ trên máy, không đưa lên Git
+/tests/
+
+# Bảng tham khảo cá nhân, không được ứng dụng đọc khi chạy
+/danh_sach_mon_an.xlsx
+
+# File tạm của trình soạn thảo / Word
+~$*
+*.tmp
+
+# Ghi chú riêng trên máy, không dùng làm tài liệu nhóm
+/Notes.md
+/docs/
+/docsm/
+
+# Test scripts & node_modules cá nhân
+test_*.js
+test_*.py
+node_modules/
+.edge_test_profile/
+package-lock.json
+package.json
+
+# Công cụ Spec Kit cục bộ
+/.agents/
+/.specify/
+
+# Knowledge graph cục bộ từ Graphify (không đẩy lên GitHub)
+graphify-out/
+.graphifyignore
+
+# Hướng dẫn làm việc cho AI cục bộ (không đẩy lên GitHub)
+/agent.md
+
+# Bản demo thử nghiệm cục bộ (không đẩy lên GitHub)
+/demo/
+
+

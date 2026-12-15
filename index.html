@@ -1,0 +1,903 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description"
+    content="Bếp Sinh Viên — lập kế hoạch bữa ăn theo ngân sách, gợi ý thực đơn và giỏ đi chợ cuốn chiếu 3 ngày hoặc theo ngày cho sinh viên.">
+  <meta name="theme-color" content="#286342">
+  <title>Bếp Sinh Viên · Ăn đủ bữa, vừa túi tiền</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/home.css">
+  <script defer src="js/public-nav.js"></script>
+  <script defer src="js/home.js"></script>
+  <script defer src="js/home-effects.js"></script>
+</head>
+
+<body class="home-page">
+  <a class="skip-link" href="#main">Bỏ qua menu, tới nội dung</a>
+  <header class="home-header">
+    <div class="home-container home-header-inner">
+      <a class="brand" href="index.html" aria-label="Bếp Sinh Viên — Trang chủ"><img src="assets/favicon.svg" width="40"
+          height="40" alt="">Bếp Sinh Viên</a>
+      <button class="icon-btn home-menu-toggle" id="home-menu-toggle" type="button" aria-label="Mở menu"
+        aria-expanded="false" aria-controls="home-nav" hidden>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+      <nav id="home-nav" class="home-nav" aria-label="Điều hướng chính">
+        <a href="index.html" aria-current="page">Trang chủ</a>
+        <a href="kham-pha-mon-an.html">Khám phá món ăn</a>
+        <a href="login.html#register">Đăng ký</a>
+        <a href="login.html">Đăng nhập</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- 1. HERO -->
+    <section class="home-hero home-container" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="hero-kicker"><span class="demo-dot" aria-hidden="true"></span>Miễn phí 100% · Chế độ Khách 24h · Trợ giúp 9 bước</p>
+        <h1 id="hero-title">Ăn đủ bữa,<br><span>vừa túi tiền.</span></h1>
+        <p class="hero-lead">Đặt ngân sách cho cả kỳ 1–365 ngày. Bếp gợi ý thực đơn 2 hoặc 3 bữa/ngày kèm giỏ đi chợ cuốn chiếu từng đợt 3 ngày (khi có tủ lạnh) hoặc mua gọn từng ngày (phòng trọ chưa có tủ lạnh).</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="login.html">Bắt đầu lập kế hoạch <svg class="icon" viewBox="0 0 24 24"
+              aria-hidden="true">
+              <path d="M4 12h16m-6-6 6 6-6 6" />
+            </svg></a>
+          <a class="home-inline-link" href="kham-pha-mon-an.html">Khám phá 250 món ăn <span aria-hidden="true">→</span></a>
+        </div>
+        <p class="hero-demo-note">Dùng thử ngay ở <strong>Chế độ Khách</strong> (24h, không cần tạo tài khoản trước, lưu lại toàn bộ kế hoạch khi đăng ký) · Tích hợp sẵn <strong>Bảng trợ giúp người mới 9 bước</strong>.</p>
+        <dl class="hero-facts" aria-label="Thông số hệ thống">
+          <div>
+            <dt>Danh mục món</dt>
+            <dd class="number">250 món</dd>
+          </div>
+          <div>
+            <dt>Nguồn dữ liệu</dt>
+            <dd class="number">85 nguyên liệu · 10 cửa hàng · 11 sạp</dd>
+          </div>
+          <div>
+            <dt>Khẩu phần</dt>
+            <dd class="number">Tiêu chuẩn · +25% · +50%</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="hero-scene">
+        <img class="hero-food" src="assets/images/hero.jpg" width="1000" height="1000" fetchpriority="high"
+          alt="Bữa ăn cân đối của sinh viên với cơm, món mặn và rau xanh">
+        <div class="hero-plan">
+          <div class="hero-plan-title">
+            <span>Kế hoạch mẫu · Đợt 1 (Ngày 1–3)</span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 11h18c-1 6-4 9-9 9s-8-3-9-9ZM6 7h12M9 3v2m6-2v2" />
+            </svg>
+          </div>
+          <p><strong class="number">500.000<span>đ</span></strong><span>cho 10 ngày</span></p>
+          <div class="hero-plan-divider"></div>
+          <div class="hero-plan-bottom">
+            <span>3 bữa/ngày · Có tủ lạnh<br>Trừ kho trước, mua gói sau</span>
+            <span class="plan-check" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24">
+                <path d="m5 12 4 4L19 6" />
+              </svg>
+            </span>
+          </div>
+        </div>
+        <div class="hero-reuse">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 3c-9-2-16 1-16 8 0 5 5 8 9 5 4-2 6-6 7-13ZM4 21l11-12" />
+          </svg>
+          <span>Dùng hết trước.<br>Mua thêm sau.</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="home-container">
+      <div class="home-intro-line">
+        <p>Lộ trình rõ ràng từ lúc mới vào: <strong>Hướng dẫn 9 bước · Đi chợ 3 ngày hoặc theo ngày · Biểu đồ đốt tiền · Hỏi Bếp.</strong></p>
+        <nav class="quick-anchor-nav" aria-label="Đi nhanh tới các phần trên trang">
+          <a href="#onboarding-tour">Hướng dẫn 9 bước</a>
+          <a href="#daily-modes">Có / Không tủ lạnh</a>
+          <a href="#insights-charts">Thói quen &amp; 5 biểu đồ</a>
+          <a href="#smart-assistant">Hỏi Bếp &amp; Khách</a>
+          <a class="intro-down" href="#onboarding-tour" aria-label="Cuộn xuống Bảng trợ giúp người mới 9 bước">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 4v16m-6-6 6 6 6-6" />
+            </svg>
+          </a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- 2. BẢNG TRỢ GIÚP NGƯỜI MỚI 9 BƯỚC (TÍNH NĂNG TRỌNG TÂM MỚI) -->
+    <section class="home-section home-onboarding-band" id="onboarding-tour" aria-labelledby="onb-section-title">
+      <div class="home-container">
+        <div class="home-section-heading">
+          <div>
+            <p class="section-eyebrow">Tính năng trọng tâm · Bảng trợ giúp người mới</p>
+            <h2 id="onb-section-title">Lần đầu vào Bếp?<br>9 bước dẫn đường tới kế hoạch đầu tiên.</h2>
+            <p>Khi tài khoản mới mở trang Tổng quan, Bếp tự động mời bạn bước vào hướng dẫn tương tác trực tiếp trên form Thiết lập — không khóa thao tác, tự chuyển bước khi hoàn tất và chúc mừng bằng pháo hoa khi lưu thành công.</p>
+          </div>
+          <a class="home-inline-link" href="login.html#register">Tạo tài khoản trải nghiệm <span aria-hidden="true">→</span></a>
+        </div>
+
+        <div class="onb-showcase">
+          <div class="onb-stage-nav" role="tablist" aria-label="4 chặng trong Bảng trợ giúp người mới 9 bước">
+            <button type="button" class="onb-stage-tab" role="tab" id="onb-tab-1" aria-selected="true" tabindex="0"
+              data-onb-stage="0">
+              <span class="onb-stage-badge number">Chặng 1 · Bước 1–2</span>
+              <strong>Bắt đầu &amp; xác nhận nơi ở</strong>
+              <small>Chào tại Tổng quan · tra OpenStreetMap</small>
+            </button>
+            <button type="button" class="onb-stage-tab" role="tab" id="onb-tab-2" aria-selected="false" tabindex="-1"
+              data-onb-stage="1">
+              <span class="onb-stage-badge number">Chặng 2 · Bước 3–4</span>
+              <strong>Ngân sách, tủ lạnh &amp; khẩu phần</strong>
+              <small>1–365 ngày · 2/3 bữa · +25%/+50% · phương tiện</small>
+            </button>
+            <button type="button" class="onb-stage-tab" role="tab" id="onb-tab-3" aria-selected="false" tabindex="-1"
+              data-onb-stage="2">
+              <span class="onb-stage-badge number">Chặng 3 · Bước 5–6</span>
+              <strong>Chế độ ăn, dị ứng &amp; tồn kho</strong>
+              <small>Mặc định / Thuần chay · lọc chính/phụ thông minh</small>
+            </button>
+            <button type="button" class="onb-stage-tab" role="tab" id="onb-tab-4" aria-selected="false" tabindex="-1"
+              data-onb-stage="3">
+              <span class="onb-stage-badge number">Chặng 4 · Bước 7–9</span>
+              <strong>Tìm phương án, đổi món &amp; lưu</strong>
+              <small>3 khối kết quả rõ ràng · pháo hoa chúc mừng</small>
+            </button>
+          </div>
+
+          <div class="onb-stage-viewport">
+            <!-- Chặng 1 -->
+            <div class="onb-stage-panel" role="tabpanel" aria-labelledby="onb-tab-1" tabindex="0" data-onb-panel="0">
+              <div class="onb-panel-inner">
+                <div class="onb-spotlight-frame">
+                  <div class="onb-spotlight-head">
+                    <span class="onb-spotlight-pill">Vùng được spotlight · Bước 2/9</span>
+                    <span class="badge">Tự động chuyển sang Bước 3</span>
+                  </div>
+                  <h3>Xác định địa chỉ nơi ở (OpenStreetMap)</h3>
+                  <p>Nhập địa chỉ phòng trọ, bấm <em>Xác định vị trí</em> rồi chọn gợi ý chính xác quanh khu vực sinh sống để Bếp tính quãng đường tới các cửa hàng thực phẩm trong danh mục.</p>
+                  <div class="onb-mock-box">
+                    <div class="onb-mock-row">
+                      <span class="onb-mock-label">Nơi ở đã xác nhận</span>
+                      <span class="badge">Đã xác nhận</span>
+                    </div>
+                    <p class="onb-mock-address">227 Nguyễn Văn Cừ, Phường 4, Quận 5, TP.HCM</p>
+                    <p class="onb-mock-sub number">Cửa hàng gần nhất: 0,26 km · Chuyển bước ngay khi bấm "Xác nhận địa chỉ này"</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Chặng 2 -->
+            <div class="onb-stage-panel" role="tabpanel" aria-labelledby="onb-tab-2" hidden data-onb-panel="1">
+              <div class="onb-panel-inner">
+                <div class="onb-spotlight-frame">
+                  <div class="onb-spotlight-head">
+                    <span class="onb-spotlight-pill">Vùng được spotlight · Bước 3–4/9</span>
+                    <span class="badge">Linh hoạt theo lịch học</span>
+                  </div>
+                  <h3>Quỹ ăn uống, nhịp mua &amp; mức khẩu phần</h3>
+                  <div class="onb-chip-grid">
+                    <div class="onb-mini-card">
+                      <span>Ngân sách &amp; kỳ</span>
+                      <strong class="number">500.000đ · 10 ngày · 3 bữa</strong>
+                      <small>Hỗ trợ 1–365 ngày, 2 hoặc 3 bữa/ngày</small>
+                    </div>
+                    <div class="onb-mini-card">
+                      <span>Điều kiện phòng trọ</span>
+                      <strong>Có tủ lạnh / Không có tủ lạnh</strong>
+                      <small>Gộp đợt 3 ngày hoặc mua gọn từng ngày</small>
+                    </div>
+                    <div class="onb-mini-card">
+                      <span>Khẩu phần</span>
+                      <strong class="number">Tiêu chuẩn · +25% · +50%</strong>
+                      <small>Tăng vào thực phẩm theo g/kg, giữ nguyên đơn vị quả/bó &amp; gia vị</small>
+                    </div>
+                    <div class="onb-mini-card">
+                      <span>Phương tiện đi chợ</span>
+                      <strong class="number">Cá nhân (≤ 5 km) · Đi bộ (≤ 1,5 km)</strong>
+                      <small>Giới hạn bán kính mỗi chặng sát thực tế đi lại</small>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Chặng 3 -->
+            <div class="onb-stage-panel" role="tabpanel" aria-labelledby="onb-tab-3" hidden data-onb-panel="2">
+              <div class="onb-panel-inner">
+                <div class="onb-spotlight-frame">
+                  <div class="onb-spotlight-head">
+                    <span class="onb-spotlight-pill">Vùng được spotlight · Bước 5–6/9</span>
+                    <span class="badge">Tự bỏ qua Bước 6 nếu Không tủ lạnh</span>
+                  </div>
+                  <h3>Chế độ ăn, lọc dị ứng &amp; nguyên liệu sẵn có</h3>
+                  <ul class="onb-rule-list">
+                    <li>
+                      <strong>Chế độ ăn (Mặc định hoặc Ăn chay)</strong>
+                      <span><em>Ăn chay</em> áp dụng chuẩn thuần chay: loại thịt, cá, hải sản, trứng, sữa, mật ong và gia vị chưa xác định nguồn gốc chay ngay từ dữ liệu công thức.</span>
+                    </li>
+                    <li>
+                      <strong>Lọc dị ứng 2 lớp thông minh</strong>
+                      <span>Dị ứng <em>nguyên liệu chính</em> (vd: Tôm) → loại hoàn toàn món; dị ứng <em>nguyên liệu phụ</em> (vd: Hành lá) → vẫn giữ món nhưng lược bỏ khỏi công thức và giỏ mua.</span>
+                    </li>
+                    <li>
+                      <strong>Tủ lạnh sẵn có (Bước 6)</strong>
+                      <span>Khai báo nguyên liệu còn hạn ở nhà để ưu tiên dùng hết trước và trừ bớt khi tính giỏ mua đợt đầu.</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- Chặng 4 -->
+            <div class="onb-stage-panel" role="tabpanel" aria-labelledby="onb-tab-4" hidden data-onb-panel="3">
+              <div class="onb-panel-inner">
+                <div class="onb-spotlight-frame">
+                  <div class="onb-spotlight-head">
+                    <span class="onb-spotlight-pill">Vùng được spotlight · Bước 7–9/9</span>
+                    <span class="badge">Kiểm tra 3 phần trước khi lưu</span>
+                  </div>
+                  <h3>Xem bảng 3 phần, đổi món &amp; lưu kế hoạch đầu tiên</h3>
+                  <div class="onb-result-trio">
+                    <article>
+                      <span class="onb-num-pill number">1</span>
+                      <strong>Thực đơn đã xác minh</strong>
+                      <small>Bấm <em>Đổi món</em> từng ngày theo 1 nhóm đạm chính nếu muốn thay vị.</small>
+                    </article>
+                    <article>
+                      <span class="onb-num-pill number">2</span>
+                      <strong>Nhu cầu nguyên liệu</strong>
+                      <small>Đối chiếu rõ lượng cần dùng, tồn dùng được và phần còn thiếu.</small>
+                    </article>
+                    <article>
+                      <span class="onb-num-pill number">3</span>
+                      <strong>Giỏ cửa hàng gần bạn</strong>
+                      <small>Tính tròn theo gói bán thực tế, kèm thứ tự ghé dự kiến.</small>
+                    </article>
+                  </div>
+                  <div class="onb-celebrate-banner">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="m5 12 4 4L19 6" />
+                    </svg>
+                    <span><strong>Chúc mừng!</strong> Khi bấm <em>Chấp nhận và lưu phương án</em>, Bếp hiện hộp chúc mừng kèm pháo hoa và mở ngay Thực đơn của bạn.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bong bóng chỉ dẫn + Linh vật bên phải (khớp onboarding thực tế) -->
+            <div class="onb-demo-guide" aria-live="polite">
+              <div class="onb-demo-bubble">
+                <div class="onb-demo-bubble-top">
+                  <span class="onb-demo-step number" id="onb-demo-step">Bước 1–2 / 9</span>
+                  <span class="onb-demo-hint">Xem trước hướng dẫn tương tác</span>
+                </div>
+                <h3 id="onb-demo-title">Xác định nơi ở của bạn</h3>
+                <p id="onb-demo-text">Nếu ngân sách chưa đủ gói mua tối thiểu, Bếp tự quay lại Bước 3 gợi ý tăng quỹ hoặc giảm ngày — không thoát hướng dẫn.</p>
+                <div class="onb-demo-foot">
+                  <button type="button" class="btn small onb-demo-prev" id="onb-demo-prev" disabled>Quay lại</button>
+                  <button type="button" class="btn primary small" id="onb-demo-next">Chặng tiếp theo</button>
+                </div>
+              </div>
+              <div class="onb-demo-mascot" aria-hidden="true">
+                <svg class="chat-logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+                  <rect class="logo-bg" width="64" height="64" rx="16" />
+                  <path class="logo-bubble" d="M18.3 40.3L15.5 49L25.4 46.3A18 18 0 1 0 18.3 40.3Z" />
+                  <path class="logo-hat"
+                    d="M27.5 35V33.2C24.5 33.2 22.5 31.2 22.5 28.5C22.5 26 24.3 24.1 26.8 23.9C27.6 21.1 30.1 19.2 33 19.2C35.9 19.2 38.4 21.1 39.2 23.9C41.7 24.1 43.5 26 43.5 28.5C43.5 31.2 41.5 33.2 38.5 33.2V35H27.5Z" />
+                  <rect class="logo-hat" x="27.5" y="37.2" width="11" height="2.8" rx="1.4" />
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MỘT NGÀY Ở BẾP: CHẾ ĐỘ CÓ TỦ LẠNH VS KHÔNG TỦ LẠNH, ĐỔI MÓN & TRỪ TIỀN 1 LẦN -->
+    <section class="home-day home-container home-section" id="daily-modes" aria-labelledby="day-title">
+      <div class="home-section-heading">
+        <div>
+          <p class="section-eyebrow">Trải nghiệm hằng ngày · Theo nhịp phòng trọ</p>
+          <h2 id="day-title">Có tủ lạnh hay không,<br>Bếp đều tính gọn giỏ đi chợ.</h2>
+          <p>Chọn chế độ bên cạnh để xem cách Bếp chia đợt mua, dùng chung một nguyên liệu cụ thể trong ngày và xoay nhóm giữa các ngày, trừ tiền 1 lần khi ghi Thực chi và khấu trừ tồn kho khi nấu.</p>
+        </div>
+        <div class="mode-switcher" role="tablist" aria-label="So sánh chế độ Có tủ lạnh và Không có tủ lạnh">
+          <button type="button" class="mode-tab" role="tab" id="mode-tab-fridge" aria-selected="true" tabindex="0"
+            data-fridge-mode="with">Có tủ lạnh (Đợt 3 ngày)</button>
+          <button type="button" class="mode-tab" role="tab" id="mode-tab-nofridge" aria-selected="false" tabindex="-1"
+            data-fridge-mode="without">Không tủ lạnh (Từng ngày)</button>
+        </div>
+      </div>
+
+      <div class="day-layout">
+        <article class="day-meal">
+          <img src="assets/images/Cơm trứng sốt cà chua.jpg" width="600" height="800" loading="lazy"
+            alt="Cơm trứng sốt cà chua trong thực đơn hằng ngày của sinh viên">
+          <div class="day-meal-top">
+            <span id="mode-cycle-chip">Đợt Ngày 1–3 · Nhóm Trứng gà</span>
+            <span id="mode-radius-chip">Xe cá nhân ≤ 5 km / chặng</span>
+          </div>
+          <div class="day-meal-content">
+            <h3>1 ngày — 1 nhóm đạm chính.<br>Đổi món trước khi đi chợ.</h3>
+            <p id="mode-menu-desc">Hôm nay dùng chung nhóm <strong>Trứng gà</strong> (Sáng: Bánh mì trứng ốp la · Trưa: Cơm trứng sốt cà chua · Tối: Canh cà chua trứng mây) để mua gọn gói, không dư lẻ thịt cá.</p>
+            <div class="meal-inline-meta">
+              <span id="mode-action-meta">Trước khi ghi mua: bấm Đổi món cả ngày · Sau khi nấu: Đánh dấu Đã nấu &amp; chấm 1–5 sao</span>
+              <strong class="number" id="mode-meal-cost">15.000đ <small>/ khẩu phần Cơm trứng sốt cà chua</small></strong>
+            </div>
+            <div class="day-meal-actions">
+              <a class="btn" href="kham-pha-mon-an.html">Xem 250 món ăn &amp; cách nấu <svg class="icon" viewBox="0 0 24 24"
+                  aria-hidden="true">
+                  <path d="M4 12h16m-6-6 6 6-6 6" />
+                </svg></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="home-budget">
+          <div class="home-card-heading">
+            <h3>Dự chi gói mua vs Thực chi 1 lần</h3>
+            <span class="home-sample-label" id="mode-cycle-badge">Cuốn chiếu 3 ngày</span>
+          </div>
+          <div class="budget-inline">
+            <div>
+              <span>Ngân sách còn lại cả kỳ</span>
+              <strong class="number" id="mode-remaining">382.000<small>đ</small></strong>
+            </div>
+            <div>
+              <span>Định mức mỗi ngày còn lại</span>
+              <strong class="number" id="mode-daily-allowance">54.570<small>đ</small></strong>
+            </div>
+          </div>
+          <p class="mode-finance-note" id="mode-finance-note">Ghi <strong>Thực chi</strong> duy nhất 1 lần khi xác nhận giỏ mua đợt này — khi đánh dấu Đã nấu từng ngày chỉ trừ nguyên liệu trong kho, không trừ tiền lần hai.</p>
+
+          <figure class="home-chart" aria-labelledby="chart-caption">
+            <figcaption id="chart-caption">Đối chiếu Dự chi và Thực chi theo đợt mua <span class="number">Đơn vị: nghìn đồng</span></figcaption>
+            <div class="chart-layout" role="img"
+              aria-label="Đợt 1 dự chi 125.000đ, thực chi 118.000đ. Đợt 2 dự chi 112.000đ, thực chi 108.000đ.">
+              <div class="chart-scale number" aria-hidden="true"><span>130k</span><span>65k</span><span>0</span></div>
+              <div class="home-bars">
+                <div class="home-bar-group">
+                  <div class="home-bar-pair">
+                    <span class="bar-estimate" style="--bar-height:96%"><span class="number">125</span></span>
+                    <span class="bar-spent" style="--bar-height:91%"><span class="number">118</span></span>
+                  </div>
+                  <span>Đợt 1 (N1–3)</span>
+                </div>
+                <div class="home-bar-group">
+                  <div class="home-bar-pair">
+                    <span class="bar-estimate" style="--bar-height:86%"><span class="number">112</span></span>
+                    <span class="bar-spent" style="--bar-height:83%"><span class="number">108</span></span>
+                  </div>
+                  <span>Đợt 2 (N4–6)</span>
+                </div>
+              </div>
+            </div>
+            <div class="home-chart-legend">
+              <span><i class="legend-estimate" aria-hidden="true"></i>Dự chi gói hàng</span>
+              <span><i class="legend-spent" aria-hidden="true"></i>Thực chi nhập tay</span>
+            </div>
+          </figure>
+
+          <details class="chart-data">
+            <summary>Xem bảng số liệu chi tiêu &amp; quy tắc trừ tiền</summary>
+            <table>
+              <caption class="sr-only">Số liệu Dự chi và Thực chi mẫu theo đợt mua</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Đợt mua</th>
+                  <th scope="col">Dự chi</th>
+                  <th scope="col">Thực chi</th>
+                  <th scope="col">Ghi chú</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Đợt 1 (Ngày 1–3)</th>
+                  <td class="number">125.000đ</td>
+                  <td class="number">118.000đ</td>
+                  <td>Tiết kiệm 7.000đ</td>
+                </tr>
+                <tr>
+                  <th scope="row">Đợt 2 (Ngày 4–6)</th>
+                  <td class="number">112.000đ</td>
+                  <td class="number">108.000đ</td>
+                  <td>Đã trừ đồ dư đợt 1</td>
+                </tr>
+              </tbody>
+            </table>
+          </details>
+        </article>
+
+        <article class="home-pantry" id="mode-pantry-panel">
+          <div>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 2h14v20H5zM5 10h14M8 5v2m0 6v4" />
+            </svg>
+            <h3 id="mode-pantry-title">Tủ lạnh trừ kho trước, mua gói sau</h3>
+            <p id="mode-pantry-desc">Tồn kho trừ theo thứ tự hết hạn trước (FEFO) trước khi làm tròn gói bán · Tối đa 3 cảnh báo gấp trên Tổng quan · Xuất danh sách đi chợ .txt.</p>
+          </div>
+          <ul id="mode-pantry-list">
+            <li><span>Cà chua <small class="number">2 quả · dùng hôm nay</small></span><span class="badge warn">Dùng sớm</span></li>
+            <li><span>Trứng gà <small class="number">6 quả · còn hạn 3 ngày</small></span><span class="badge">Trừ khỏi đợt 1</span></li>
+          </ul>
+          <a class="home-inline-link" href="login.html" id="mode-pantry-cta">Lập kế hoạch theo điều kiện phòng trọ <span aria-hidden="true">→</span></a>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. TỔNG QUAN 4 TẦNG, CHUỖI NỔI LỬA & 5 BIỂU ĐỒ THỐNG KÊ -->
+    <section class="home-container home-section home-rings" id="insights-charts" aria-labelledby="rings-title">
+      <div class="home-section-heading">
+        <div>
+          <p class="section-eyebrow">Tổng quan 4 tầng · Quản lý ngân sách · Lịch sử 5 biểu đồ</p>
+          <h2 id="rings-title">Nổi lửa thói quen vào bếp.<br>Nhìn rõ tốc độ đốt tiền &amp; 5 biểu đồ chi tiêu.</h2>
+          <p>Trang Tổng quan sắp 4 tầng từ việc ưu tiên tiếp theo đến chuỗi nổi lửa và thực đơn hôm nay. Rê chuột hoặc bấm từng phần trên biểu đồ bên dưới để xem chi tiết.</p>
+        </div>
+        <a class="home-inline-link" href="login.html">Mở bảng theo dõi của bạn <span aria-hidden="true">→</span></a>
+      </div>
+
+      <!-- Dải Chuỗi nổi lửa + Thói quen 7 ngày + 5 Huy hiệu -->
+      <div class="habit-strip" aria-label="Chuỗi đăng nhập nổi lửa, dải 7 ngày và 5 huy hiệu thành tích">
+        <article class="habit-card">
+          <div class="habit-card-head">
+            <span class="habit-flame-badge" aria-hidden="true">
+              <svg viewBox="0 0 36 40">
+                <path class="flame-outer"
+                  d="M18.6 3.5c.6 5.4-3.7 8.4-4.2 12.6-.2 1.8.8 3.2 2.1 3.7-1.1-2.5-.2-5.4 2.1-7.4 3.5 3.1 8.4 7.7 8.4 14.3 0 5.5-4.1 9.8-9.5 9.8-5.7 0-9.5-4.3-9.5-9.9 0-5.1 2.9-9.1 5.9-13.2 2-2.7 4-5.7 4.7-9.9Z" />
+                <path class="flame-inner"
+                  d="M18.1 17.8c2.1 2.3 4.3 4.8 4.3 8.4 0 2.9-2.1 5.2-4.8 5.2-2.8 0-4.7-2.2-4.7-5 0-2.6 1.6-4.7 3.2-6.5.7-.8 1.4-1.4 2-2.1Z" />
+              </svg>
+            </span>
+            <div>
+              <span class="habit-eyebrow">Chuỗi đăng nhập nổi lửa</span>
+              <h3>5 mốc lửa đổi màu</h3>
+            </div>
+          </div>
+          <p class="habit-desc">Chỉ tính cho chuỗi đăng nhập mỗi ngày: bùng sáng và chuyển sắc từ 1–2 ngày đến mốc 100+ ngày.</p>
+          <ol class="flame-tiers number">
+            <li><span>1–2 ngày</span>Nhóm lửa</li>
+            <li><span>3–6 ngày</span>Lửa cam</li>
+            <li><span>7–29 ngày</span>Lửa vàng</li>
+            <li><span>30–99 ngày</span>Đỏ rực</li>
+            <li><span>100+ ngày</span>Huyền thoại</li>
+          </ol>
+        </article>
+
+        <article class="habit-card">
+          <div class="habit-card-head">
+            <span class="habit-icon-circle" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24">
+                <path d="M4 5h16v16H4zM8 2v6m8-6v6M4 11h16" />
+              </svg>
+            </span>
+            <div>
+              <span class="habit-eyebrow">Nhịp tự nấu &amp; mục tiêu tuần</span>
+              <h3>Dải 7 ngày T2 → CN</h3>
+            </div>
+          </div>
+          <p class="habit-desc">Mục tiêu tuần tự đặt bằng <strong class="number">số bữa/ngày × 7</strong> (14 hoặc 21 bữa) và làm mới vào Thứ Hai.</p>
+          <div class="week-preview" role="img" aria-label="Dải thói quen mẫu từ Thứ Hai đến Chủ Nhật, đã tự nấu 5 ngày">
+            <span class="is-done"><b>T2</b><i aria-hidden="true">✓</i></span>
+            <span class="is-done"><b>T3</b><i aria-hidden="true">✓</i></span>
+            <span class="is-done"><b>T4</b><i aria-hidden="true">✓</i></span>
+            <span><b>T5</b><i aria-hidden="true">·</i></span>
+            <span class="is-done"><b>T6</b><i aria-hidden="true">✓</i></span>
+            <span class="is-today"><b>T7</b><i aria-hidden="true">•</i></span>
+            <span><b>CN</b><i aria-hidden="true">·</i></span>
+          </div>
+        </article>
+
+        <article class="habit-card">
+          <div class="habit-card-head">
+            <span class="habit-icon-circle" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24">
+                <path d="M7 4h10v5a5 5 0 0 1-10 0V4ZM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3M12 14v5M8 21h8" />
+              </svg>
+            </span>
+            <div>
+              <span class="habit-eyebrow">Thành tích tự mở khóa</span>
+              <h3>5 huy hiệu vào bếp</h3>
+            </div>
+          </div>
+          <p class="habit-desc">Ghi nhận trực tiếp từ lịch sử nấu thật, số món khác nhau và những đợt đi chợ không vượt dự chi.</p>
+          <ul class="badge-chips">
+            <li class="is-unlocked">Khởi đầu vào bếp</li>
+            <li class="is-unlocked">Giữ lửa 3 ngày</li>
+            <li>Chạm mục tiêu tuần</li>
+            <li class="is-unlocked">Chi tiêu chuẩn chỉnh</li>
+            <li>Đầu bếp đa dạng</li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- 3 Biểu đồ Donut tương tác -->
+      <div class="ring-layout">
+        <article class="ring-card" data-donut="burnrate">
+          <h3>Tốc độ đốt tiền 2 vòng đồng tâm</h3>
+          <div class="donut-wrap">
+            <svg class="donut-svg" viewBox="0 0 160 160" role="img"
+              aria-label="Biểu đồ tốc độ đốt tiền đồng tâm: Đã chi 28 phần trăm ngân sách so với 30 phần trăm thời gian kế hoạch, mức An toàn">
+              <circle cx="80" cy="80" r="64" fill="none" stroke="#e8efe4" stroke-width="14" />
+              <circle class="donut-segment" cx="80" cy="80" r="64" pathLength="100" fill="none" stroke="#286342"
+                stroke-width="14" stroke-dasharray="28 72" stroke-dashoffset="0" stroke-linecap="round"
+                transform="rotate(-90 80 80)" data-ring-segment="0" />
+              <circle cx="80" cy="80" r="46" fill="none" stroke="#efeadd" stroke-width="9" />
+              <circle class="donut-segment" cx="80" cy="80" r="46" pathLength="100" fill="none" stroke="#c79b45"
+                stroke-width="9" stroke-dasharray="30 70" stroke-dashoffset="0" stroke-linecap="round"
+                transform="rotate(-90 80 80)" data-ring-segment="1" />
+            </svg>
+            <div class="donut-center">
+              <strong class="number" data-ring-value>28%</strong>
+              <span data-ring-label>Ngân sách đã chi</span>
+            </div>
+          </div>
+          <p class="ring-note">Mức <strong>An toàn</strong> · còn 2 mức: Chú ý &amp; Báo động vượt mức</p>
+          <div class="ring-legend">
+            <button type="button" data-ring-part="0" data-label="Ngân sách đã chi" data-value="28%" aria-pressed="true"
+              aria-label="Vòng ngoài — Ngân sách đã chi: 28%">
+              <span><i style="--ring-color:#286342" aria-hidden="true"></i>Vòng ngoài · Đã chi</span>
+              <strong class="number">28%</strong>
+            </button>
+            <button type="button" data-ring-part="1" data-label="Thời gian đã qua" data-value="30%" aria-pressed="false"
+              aria-label="Vòng trong — Thời gian đã qua: 30%">
+              <span><i style="--ring-color:#c79b45" aria-hidden="true"></i>Vòng trong · Thời gian</span>
+              <strong class="number">30%</strong>
+            </button>
+          </div>
+        </article>
+
+        <article class="ring-card" data-donut="categories">
+          <h3>Cơ cấu 4 nhóm thực phẩm</h3>
+          <div class="donut-wrap">
+            <svg class="donut-svg" viewBox="0 0 160 160" role="img"
+              aria-label="Cơ cấu chi tiêu theo 4 nhóm thực phẩm: Đạm 42 phần trăm, Tinh bột 24 phần trăm, Rau củ 22 phần trăm, Gia vị và phụ trợ 12 phần trăm">
+              <circle class="donut-segment" cx="80" cy="80" r="64" pathLength="100" fill="none" stroke="#286342"
+                stroke-width="18" stroke-dasharray="42 58" stroke-dashoffset="0" transform="rotate(-90 80 80)"
+                data-ring-segment="0" />
+              <circle class="donut-segment" cx="80" cy="80" r="64" pathLength="100" fill="none" stroke="#d99b38"
+                stroke-width="18" stroke-dasharray="24 76" stroke-dashoffset="-42" transform="rotate(-90 80 80)"
+                data-ring-segment="1" />
+              <circle class="donut-segment" cx="80" cy="80" r="64" pathLength="100" fill="none" stroke="#59985e"
+                stroke-width="18" stroke-dasharray="22 78" stroke-dashoffset="-66" transform="rotate(-90 80 80)"
+                data-ring-segment="2" />
+              <circle class="donut-segment" cx="80" cy="80" r="64" pathLength="100" fill="none" stroke="#b86b43"
+                stroke-width="18" stroke-dasharray="12 88" stroke-dashoffset="-88" transform="rotate(-90 80 80)"
+                data-ring-segment="3" />
+            </svg>
+            <div class="donut-center">
+              <strong class="number" data-ring-value>42%</strong>
+              <span data-ring-label>Nhóm Đạm</span>
+            </div>
+          </div>
+          <p class="ring-note">Phân bổ từ dòng hàng &amp; hóa đơn đã mua toàn tài khoản</p>
+          <div class="ring-legend ring-legend-grid">
+            <button type="button" data-ring-part="0" data-label="Nhóm Đạm" data-value="42%" aria-pressed="true">
+              <span><i style="--ring-color:#286342" aria-hidden="true"></i>Đạm</span>
+              <strong class="number">42%</strong>
+            </button>
+            <button type="button" data-ring-part="1" data-label="Tinh bột" data-value="24%" aria-pressed="false">
+              <span><i style="--ring-color:#d99b38" aria-hidden="true"></i>Tinh bột</span>
+              <strong class="number">24%</strong>
+            </button>
+            <button type="button" data-ring-part="2" data-label="Rau củ" data-value="22%" aria-pressed="false">
+              <span><i style="--ring-color:#59985e" aria-hidden="true"></i>Rau củ</span>
+              <strong class="number">22%</strong>
+            </button>
+            <button type="button" data-ring-part="3" data-label="Gia vị &amp; phụ trợ" data-value="12%" aria-pressed="false">
+              <span><i style="--ring-color:#b86b43" aria-hidden="true"></i>Gia vị</span>
+              <strong class="number">12%</strong>
+            </button>
+          </div>
+        </article>
+
+        <article class="ring-card" data-donut="goal">
+          <h3>Mục tiêu tự nấu tuần</h3>
+          <div class="donut-wrap">
+            <svg class="donut-svg" viewBox="0 0 160 160" role="img"
+              aria-label="Mục tiêu tự nấu tuần: Đã nấu 14 bữa chiếm 67 phần trăm, Còn 7 bữa chiếm 33 phần trăm">
+              <circle class="donut-segment" cx="80" cy="80" r="64" pathLength="100" fill="none" stroke="#286342"
+                stroke-width="18" stroke-dasharray="67 33" stroke-dashoffset="0" transform="rotate(-90 80 80)"
+                data-ring-segment="0" />
+              <circle class="donut-segment" cx="80" cy="80" r="64" pathLength="100" fill="none" stroke="#c8d6c2"
+                stroke-width="18" stroke-dasharray="33 67" stroke-dashoffset="-67" transform="rotate(-90 80 80)"
+                data-ring-segment="1" />
+            </svg>
+            <div class="donut-center">
+              <strong class="number" data-ring-value>14 bữa</strong>
+              <span data-ring-label>Đã tự nấu</span>
+            </div>
+          </div>
+          <p class="ring-note number">Mục tiêu mặc định 3 bữa × 7 = 21 bữa (tùy chỉnh 1–28 qua Hỏi Bếp)</p>
+          <div class="ring-legend">
+            <button type="button" data-ring-part="0" data-label="Đã tự nấu" data-value="14 bữa" aria-pressed="true">
+              <span><i style="--ring-color:#286342" aria-hidden="true"></i>Đã tự nấu</span>
+              <strong class="number">67%</strong>
+            </button>
+            <button type="button" data-ring-part="1" data-label="Còn lại trong tuần" data-value="7 bữa" aria-pressed="false">
+              <span><i style="--ring-color:#c8d6c2" aria-hidden="true"></i>Còn lại</span>
+              <strong class="number">33%</strong>
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <!-- 5 biểu đồ Lịch sử & Thống kê -->
+      <div class="charts-summary-bar" aria-label="5 biểu đồ ở trang Lịch sử và Thống kê">
+        <div class="charts-summary-head">
+          <h3>Trọn bộ 5 biểu đồ ở Lịch sử &amp; Thống kê</h3>
+          <span class="number">Giữ cả kỳ cũ lẫn kỳ hiện tại · kèm chi tiết từng hóa đơn</span>
+        </div>
+        <ul class="charts-pill-list">
+          <li><strong>1. Dự chi vs Thực chi</strong><small>Cột đôi tối đa 12 đợt mua gần nhất</small></li>
+          <li><strong>2. Suy giảm ngân sách</strong><small>So số dư thực với đường tiêu chuẩn</small></li>
+          <li><strong>3. Cơ cấu 4 nhóm thực phẩm</strong><small>Đạm · Tinh bột · Rau củ · Gia vị</small></li>
+          <li><strong>4. Chi phí trung bình theo bữa</strong><small>Sáng · Trưa · Tối (hợp cả 2 &amp; 3 bữa)</small></li>
+          <li><strong>5. Top 5 món ăn quen thuộc</strong><small>Xếp hạng từ lịch sử nấu &amp; chấm sao</small></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 5. TRỢ LÝ HỎI BẾP, CHẾ ĐỘ KHÁCH 24H & BẢO MẬT OTP -->
+    <section class="home-container home-section" id="smart-assistant" aria-labelledby="assistant-title">
+      <div class="home-assistant-band">
+        <div class="assistant-copy">
+          <p class="assistant-kicker">Miễn phí toàn bộ · Không gói trả phí</p>
+          <h2 id="assistant-title">Trợ lý Hỏi Bếp.<br>Dùng thử dễ dàng,<br>tài khoản an toàn.</h2>
+          <p>Gợi ý món theo tâm trạng &amp; tủ lạnh, tự mở trang thực hiện giúp bạn khi xác nhận, thử ngay ở Chế độ Khách 24h và bảo vệ tài khoản bằng OTP email.</p>
+
+          <div class="assistant-tablist" role="tablist" aria-label="3 nhóm tiện ích thông minh và bảo mật">
+            <button class="assistant-tab" type="button" role="tab" id="asst-tab-agent" aria-selected="true" tabindex="0"
+              data-assistant-tab="agent">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21 11a9 9 0 0 1-9 9H4l-2 2V11a9 9 0 0 1 19 0ZM7 11h.01m5 0h.01m5 0h.01" />
+              </svg>
+              <span>
+                <strong>Trợ lý AI "Hỏi Bếp" (miễn phí)</strong>
+                <small>Tư vấn món theo tâm trạng/nguyên liệu · hướng dẫn nấu chuẩn công thức · tự mở trang &amp; điền sẵn khi bạn bấm xác nhận.</small>
+              </span>
+            </button>
+
+            <button class="assistant-tab" type="button" role="tab" id="asst-tab-guest" aria-selected="false" tabindex="-1"
+              data-assistant-tab="guest">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Zm0-15v5l3 2" />
+              </svg>
+              <span>
+                <strong>Chế độ Khách 24h · nâng cấp không mất dữ liệu</strong>
+                <small>Trải nghiệm lập kế hoạch thật ngay (5 lượt tra địa chỉ · 5 lượt tìm phương án) rồi lưu sang tài khoản chính thức bất kỳ lúc nào.</small>
+              </span>
+            </button>
+
+            <button class="assistant-tab" type="button" role="tab" id="asst-tab-security" aria-selected="false" tabindex="-1"
+              data-assistant-tab="security">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="5" y="11" width="14" height="10" rx="2" />
+                <path d="M8 11V7a4 4 0 0 1 8 0v4M12 15v2" />
+              </svg>
+              <span>
+                <strong>Đặt lại mật khẩu thường &amp; OTP 6 chữ số</strong>
+                <small>Đổi mật khẩu trong ngăn Tài khoản bằng mật khẩu cũ hoặc mã OTP qua email, tự giữ phiên máy này và đăng xuất mọi thiết bị khác.</small>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <div class="assistant-preview-stage">
+          <!-- Panel 1: Hỏi Bếp -->
+          <div class="assistant-panel" role="tabpanel" aria-labelledby="asst-tab-agent" tabindex="0"
+            data-assistant-panel="agent">
+            <div class="preview-card-light">
+              <div class="preview-card-head">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M21 11a9 9 0 0 1-9 9H4l-2 2V11a9 9 0 0 1 19 0ZM7 11h.01m5 0h.01m5 0h.01" />
+                </svg>
+                <div>
+                  <strong>Hỏi Bếp · Trợ lý riêng của Bếp Sinh Viên</strong>
+                  <span>Chỉ giải đáp chuyện bếp núc, chi tiêu &amp; web</span>
+                </div>
+              </div>
+              <p class="chat-bubble-user">"Cuối tháng còn trứng gà và cà chua, gợi ý món dưới 20k rồi điền vào kế hoạch giúp mình."</p>
+              <div class="chat-bubble-assistant">
+                <p>Bạn nấu <strong>Cơm trứng sốt cà chua</strong> (~15.000đ) hoặc <strong>Canh cà chua trứng mây</strong> nhé. Mình mở trang Thiết lập và điền sẵn cho bạn:</p>
+                <div class="chat-action-card">
+                  <strong>Thẻ xác nhận · Điền sẵn Thiết lập kế hoạch</strong>
+                  <span class="number">Ngân sách 500.000đ · 7 ngày · 3 bữa · ưu tiên món đã chọn</span>
+                  <div class="chat-action-links">
+                    <a class="home-inline-link" href="kham-pha-mon-an.html">Xem công thức món <span aria-hidden="true">→</span></a>
+                    <a class="home-inline-link" href="login.html">Vào dùng Hỏi Bếp <span aria-hidden="true">→</span></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 2: Chế độ Khách -->
+          <div class="assistant-panel" role="tabpanel" aria-labelledby="asst-tab-guest" hidden data-assistant-panel="guest">
+            <div class="preview-card-light">
+              <div class="preview-card-head">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Zm0-15v5l3 2" />
+                </svg>
+                <div>
+                  <strong>Phiên Khách dùng thử 24 giờ</strong>
+                  <span>Chưa cần email hay mật khẩu</span>
+                </div>
+              </div>
+              <div class="guest-quota-rows number">
+                <div><span>Tra cứu &amp; xác nhận địa chỉ</span><strong>Tối đa 5 lượt</strong></div>
+                <div><span>Chạy tìm thực đơn &amp; giỏ mua</span><strong>Tối đa 5 lượt</strong></div>
+                <div><span>Nâng cấp giữ toàn bộ kế hoạch</span><strong>1 chạm khi tạo tài khoản</strong></div>
+              </div>
+              <p class="preview-subnote">Trong ngăn Tài khoản khách, bấm <em>"Tạo tài khoản &amp; lưu kế hoạch"</em> để chuyển nguyên vẹn thực đơn, tủ lạnh và lịch sử sang tài khoản chính thức.</p>
+              <a class="btn primary preview-cta" href="login.html">Thử ngay ở Chế độ Khách <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+
+          <!-- Panel 3: Bảo mật OTP -->
+          <div class="assistant-panel" role="tabpanel" aria-labelledby="asst-tab-security" hidden
+            data-assistant-panel="security">
+            <div class="preview-card-light">
+              <div class="preview-card-head">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="5" y="11" width="14" height="10" rx="2" />
+                  <path d="M8 11V7a4 4 0 0 1 8 0v4M12 15v2" />
+                </svg>
+                <div>
+                  <strong>Đặt lại mật khẩu &amp; OTP 6 chữ số</strong>
+                  <span>Có ngay trong ngăn Tài khoản cá nhân &amp; màn Đăng nhập</span>
+                </div>
+              </div>
+              <div class="otp-preview-box">
+                <span class="otp-preview-label">Mã xác thực OTP qua email (hiệu lực 5 phút)</span>
+                <div class="otp-digits number" aria-hidden="true">
+                  <span>4</span><span>8</span><span>2</span><span>9</span><span>1</span><span>6</span>
+                </div>
+              </div>
+              <ul class="security-points">
+                <li>Hỗ trợ 2 cách trong app: nhập mật khẩu cũ hoặc xác thực mã OTP email.</li>
+                <li>Giữ nguyên phiên máy đang dùng và <strong>tự động đăng xuất mọi thiết bị khác</strong> ngay lập tức.</li>
+              </ul>
+              <a class="home-inline-link" href="login.html">Mở trang Đăng nhập &amp; Quên mật khẩu <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. MỖI NHỊP SỐNG SINH VIÊN, MỘT CÁCH DÙNG BẾP -->
+    <section class="home-stories home-container home-section" id="stories" aria-labelledby="stories-title">
+      <div class="home-section-heading">
+        <div>
+          <p class="section-eyebrow">Tình huống sinh viên thực tế</p>
+          <h2 id="stories-title">Mỗi nếp ở trọ,<br>một cách dùng Bếp gọn gàng.</h2>
+          <p>Từ phòng trọ chưa có tủ lạnh tới tuần thi căng thẳng — chọn cách dùng khớp nhịp sống của bạn.</p>
+        </div>
+        <div class="story-controls" hidden>
+          <button class="icon-btn" id="story-prev" type="button" aria-label="Xem tình huống trước"
+            aria-controls="story-track">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 12H4m6-6-6 6 6 6" />
+            </svg>
+          </button>
+          <button class="story-pause" id="story-pause" type="button">Tạm dừng</button>
+          <button class="icon-btn" id="story-next" type="button" aria-label="Xem tình huống tiếp theo"
+            aria-controls="story-track">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 12h16m-6-6 6 6-6 6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="story-track" id="story-track" tabindex="0" role="region"
+        aria-label="Các cách dùng Bếp trong đời sống sinh viên, có thể cuộn ngang">
+        <article class="story-card">
+          <div class="story-tag">Phòng trọ không tủ lạnh</div>
+          <h3>Mua gọn cho đúng hôm nay, không lo hỏng đồ.</h3>
+          <p>Chuyển sang chế độ Không có tủ lạnh để đi chợ từng ngày, bỏ qua tồn cũ và ưu tiên cửa hàng đi bộ ≤ 1,5 km.</p>
+          <details>
+            <summary>Xem chi tiết tình huống</summary>
+            <p>Hệ thống tự ẩn mục Tủ lạnh tồn kho và chỉ tính định lượng nấu trọn trong ngày hôm đó, tránh mua dư qua đêm.</p>
+          </details>
+          <span class="story-context">Đi bộ &amp; ở ghép phòng trọ</span>
+        </article>
+
+        <article class="story-card">
+          <div class="story-tag">Lịch học kín cả tuần</div>
+          <h3>Cuốn chiếu 3 ngày, đi một chuyến đủ 9 bữa.</h3>
+          <p>Cộng gộp nguyên liệu cho cả 3 ngày, tải file .txt mang đi chợ một lần rồi bước sang Ngày 4 tính lại theo số dư thật.</p>
+          <details>
+            <summary>Xem chi tiết tình huống</summary>
+            <p>Đợt lẻ cuối kỳ (ví dụ Ngày 10 của kế hoạch 10 ngày) tự cắt gọn đúng 1 ngày còn lại, phần dư vẫn giữ an toàn trong kho.</p>
+          </details>
+          <span class="story-context">Tiết kiệm thời gian di chuyển</span>
+        </article>
+
+        <article class="story-card">
+          <div class="story-tag">Ngán món giữa đợt</div>
+          <h3>Đổi món cả ngày mà không lệch nhóm đạm.</h3>
+          <p>Bấm Đổi món ở ngày chưa ghi mua, chọn nhóm rồi nguyên liệu cụ thể để chọn món cho các bữa và kiểm giỏ cửa hàng trước khi lưu.</p>
+          <details>
+            <summary>Xem chi tiết tình huống</summary>
+            <p>Nếu chọn món vượt hạn mức đợt hoặc trái nguyên liệu bị dị ứng, Bếp báo ngay trước khi áp dụng.</p>
+          </details>
+          <span class="story-context">Giữ nguyên lợi thế mua gọn gói</span>
+        </article>
+
+        <article class="story-card">
+          <div class="story-tag">Cuối tháng cần siết chi</div>
+          <h3>So 2 vòng đốt tiền &amp; 5 biểu đồ toàn kỳ.</h3>
+          <p>Đặt cạnh nhau vòng % đã chi và % thời gian để xem mình đang An toàn hay Chú ý tốc độ chi từng ngày.</p>
+          <details>
+            <summary>Xem chi tiết tình huống</summary>
+            <p>Lịch sử giữ nguyên toàn bộ các kỳ cũ cùng 5 biểu đồ Dự chi vs Thực chi, Suy giảm quỹ, 4 nhóm thực phẩm, Chi phí bữa và Top 5 món.</p>
+          </details>
+          <span class="story-context">Chủ động quỹ ăn uống cuối kỳ</span>
+        </article>
+
+        <article class="story-card">
+          <div class="story-tag">Mới vào hoặc dùng nhờ máy</div>
+          <h3>Thử nhanh như Khách, đổi mật khẩu OTP sạch phiên.</h3>
+          <p>Trải nghiệm ngay 24h không cần đăng ký, hoặc dùng OTP 6 số đặt lại mật khẩu và tự đăng xuất các máy khác.</p>
+          <details>
+            <summary>Xem chi tiết tình huống</summary>
+            <p>Bảng trợ giúp 9 bước dẫn từ bước xác nhận địa chỉ tới khi lưu xong kế hoạch đầu tiên — không sợ bấm nhầm hay bỡ ngỡ.</p>
+          </details>
+          <span class="story-context">An toàn &amp; thân thiện người mới</span>
+        </article>
+      </div>
+
+      <div class="story-footer">
+        <p>Một kế hoạch nối liền từ túi tiền đến mâm cơm sinh viên.</p>
+        <span id="story-position" role="status" aria-live="polite" aria-atomic="true">1 / 5</span>
+      </div>
+    </section>
+
+    <!-- 7. CTA CUỐI TRANG -->
+    <section class="home-container home-final-section">
+      <div class="home-final">
+        <div>
+          <h2>Bữa tới, bắt đầu kế hoạch đầu tiên nhé?</h2>
+          <p>Thử ngay ở Chế độ Khách 24h hoặc đăng ký để Bảng trợ giúp 9 bước dẫn bạn tạo thực đơn và giỏ đi chợ đầu tiên — miễn phí 100%.</p>
+        </div>
+        <div class="final-actions">
+          <a class="btn primary" href="login.html">Bắt đầu lập kế hoạch <svg class="icon" viewBox="0 0 24 24"
+              aria-hidden="true">
+              <path d="M4 12h16m-6-6 6 6-6 6" />
+            </svg></a>
+          <a class="btn" href="kham-pha-mon-an.html">Khám phá 250 món ăn</a>
+        </div>
+      </div>
+      <p class="home-final-note">Bếp Sinh Viên không bán hàng, không giao đồ hộ và không kết nối ngân hàng; mọi số liệu phục vụ việc lập kế hoạch và ghi chép quỹ tiền ăn cá nhân.</p>
+    </section>
+  </main>
+
+  <footer class="home-container home-footer">
+    <div>
+      <a class="brand" href="index.html"><img src="assets/favicon.svg" width="32" height="32" alt="">Bếp Sinh Viên</a>
+      <p>Ăn đủ bữa. Vừa túi tiền.</p>
+    </div>
+    <nav aria-label="Liên kết cuối trang">
+      <a href="#onboarding-tour">Hướng dẫn 9 bước</a>
+      <a href="#daily-modes">Chế độ tủ lạnh</a>
+      <a href="#insights-charts">Thói quen &amp; 5 biểu đồ</a>
+      <a href="kham-pha-mon-an.html">Khám phá món ăn</a>
+      <a href="login.html#register">Đăng ký / Khách</a>
+    </nav>
+    <span>Dự án Tư duy tính toán · Hoàn toàn miễn phí</span>
+  </footer>
+</body>
+
+</html>

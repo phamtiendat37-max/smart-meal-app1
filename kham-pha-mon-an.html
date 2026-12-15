@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Khám phá món ăn, định lượng nguyên liệu và cách nấu trong Bếp Sinh Viên.">
+  <title>Khám phá món ăn · Bếp Sinh Viên</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/explore-dishes.css">
+  <script defer src="js/public-nav.js"></script>
+  <script defer src="js/explore-dishes.js"></script>
+</head>
+<body class="home-page explore-page">
+  <a class="skip-link" href="#main">Bỏ qua menu, tới nội dung</a>
+  <header class="home-header">
+    <div class="home-container home-header-inner">
+      <a class="brand" href="index.html"><img src="assets/favicon.svg" width="40" height="40" alt="">Bếp Sinh Viên</a>
+      <button class="icon-btn home-menu-toggle" id="home-menu-toggle" type="button" aria-label="Mở menu"
+        aria-expanded="false" aria-controls="home-nav" hidden>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+      <nav id="home-nav" class="home-nav" aria-label="Điều hướng chính">
+        <a href="index.html">Trang chủ</a>
+        <a href="kham-pha-mon-an.html" aria-current="page">Khám phá món ăn</a>
+        <a href="login.html#register">Đăng ký</a>
+        <a href="login.html">Đăng nhập</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="home-container explore-hero" aria-labelledby="explore-title">
+      <div class="explore-hero-copy">
+        <h1 id="explore-title">Khám phá<br> món ăn</h1>
+        <p>Tìm món cho bữa tới và xem công thức theo từng khẩu phần.</p>
+        <a class="explore-hero-link" href="#kham-pha-mon-an">Xem danh mục món</a>
+      </div>
+      <figure class="explore-hero-photo">
+        <img src="assets/images/Cơm trứng sốt cà chua.jpg" alt="Trứng gà sốt cà chua">
+        <figcaption>Cơm trứng sốt cà chua</figcaption>
+      </figure>
+    </section>
+    <section class="home-container explore-catalog" id="kham-pha-mon-an"
+      aria-labelledby="catalog-title" tabindex="-1">
+      <h2 id="catalog-title">Danh mục món ăn</h2>
+      <noscript><p>Bật JavaScript để tải danh mục món ăn.</p></noscript>
+    </section>
+
+  </main>
+  <footer class="explore-footer">
+    <div class="home-container explore-footer-inner">
+      <a class="explore-footer-brand" href="index.html" aria-label="Bếp Sinh Viên — Trang chủ">
+        <img src="assets/favicon.svg" width="44" height="44" alt="">
+        <span>Bếp Sinh Viên</span>
+      </a>
+      <p>Ăn ngon. Chi tiêu vừa đủ.</p>
+    </div>
+  </footer>
+</body>
+</html>
